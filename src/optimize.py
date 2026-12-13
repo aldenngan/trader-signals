@@ -16,6 +16,7 @@ import backtest as BT
 from strategies import STRATEGIES, grid
 
 IS_START, IS_END, OOS_START = "2011-01-01", "2019-12-31", "2020-01-01"
+PORT_DEFAULT = dict(rank="score", risk=0.01, max_pos=20)
 MIN_N = {"US": 150, "HK": 60}
 
 
@@ -113,6 +114,7 @@ def main(market, only=None):
         log_lines.append(s)
 
     all_trades = {}
+    port_cfg = {}
     bench = F["C"][FT.INDEX[market]] if FT.INDEX[market] in F["C"].columns else None
     for key, spec in STRATEGIES.items():
         if only and key not in only:
@@ -122,11 +124,23 @@ def main(market, only=None):
         s_oos, tr_oos, _ = evaluate(F, spec["fn"], best, cost, OOS_START, None)
         tr_all = BT.run(F, st, cost, start=IS_START)
         s_all = BT.stats(tr_all)
-        e_all, p_all = BT.portfolio(tr_all, F["C"])
-        e_oos, p_oos = BT.portfolio(tr_oos, F["C"], start=OOS_START)
+        # choose position sizing / ranking on in-sample only
+        pcfg, pbest = PORT_DEFAULT, -1e9
+        C_is = F["C"].loc[:IS_END]
+        for rk in ("score", "lowrisk", "random"):
+            for rsk in (0.005, 0.01):
+                for mp in (10, 20):
+                    cfg = dict(rank=rk, risk=rsk, max_pos=mp)
+                    _, pp = BT.portfolio(tr_is, C_is, start=IS_START, **cfg)
+                    sc = (pp.get("cagr", -1) / max(abs(pp.get("mdd", -1)), 0.05)) if pp else -1e9
+                    if sc > pbest:
+                        pcfg, pbest = cfg, sc
+        port_cfg[key] = pcfg
+        e_all, p_all = BT.portfolio(tr_all, F["C"], **pcfg)
+        e_oos, p_oos = BT.portfolio(tr_oos, F["C"], start=OOS_START, **pcfg)
         all_trades[key] = tr_all
         out["strategies"][key] = dict(
-            name=spec["name"], trader=spec["trader"], params=best, is_stats=s_is, oos_stats=s_oos, all_stats=s_all,
+            name=spec["name"], trader=spec["trader"], params=best, port_cfg=pcfg, is_stats=s_is, oos_stats=s_oos, all_stats=s_all,
             port_all=p_all, port_oos=p_oos, yearly=yearly(tr_all), equity=downsample(e_all),
             top=[dict(params=p, is_stats=s) for p, s, _ in ranked[:8]], tried=len(ranked),
             recent=[dict(ticker=r.ticker, entry=r.entry_date.strftime("%Y-%m-%d"), exit=r.exit_date.strftime("%Y-%m-%d"),
@@ -140,8 +154,8 @@ def main(market, only=None):
     if good:
         tr = pd.concat([all_trades[k].assign(strategy=k) for k in good if len(all_trades[k])])
         tr = tr.sort_values(["ticker", "entry_date"]).drop_duplicates(["ticker", "entry_date"])
-        e, p = BT.portfolio(tr, F["C"])
-        e2, p2 = BT.portfolio(tr[tr.entry_date >= OOS_START], F["C"], start=OOS_START)
+        e, p = BT.portfolio(tr, F["C"], rank="lowrisk", risk=0.005, max_pos=20)
+        e2, p2 = BT.portfolio(tr[tr.entry_date >= OOS_START], F["C"], start=OOS_START, rank="lowrisk", risk=0.005, max_pos=20)
         out["ensemble"] = dict(members=good, stats=BT.stats(tr), port_all=p, port_oos=p2, equity=downsample(e))
     if bench is not None:
         b = bench.loc[IS_START:].dropna()

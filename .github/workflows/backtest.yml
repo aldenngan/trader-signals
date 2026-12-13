@@ -36,15 +36,25 @@ jobs:
         with: { python-version: "3.11", cache: pip }
       - if: steps.skip.outputs.skip != '1'
         run: pip install -r requirements.txt
-      - name: Universe
+      - name: Week key
+        id: wk
+        run: echo "wk=$(date -u +%G-%V)" >> $GITHUB_OUTPUT
+      - name: Restore price cache
         if: steps.skip.outputs.skip != '1'
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: bt-data-${{ matrix.market }}-${{ steps.wk.outputs.wk }}
+      - name: Universe
+        if: steps.skip.outputs.skip != '1' && steps.cache.outputs.cache-hit != 'true'
         run: mkdir -p data results && PYTHONPATH=src python src/universe.py
       - name: Download full history
-        if: steps.skip.outputs.skip != '1'
+        if: steps.skip.outputs.skip != '1' && steps.cache.outputs.cache-hit != 'true'
         run: PYTHONPATH=src python src/data.py ${{ matrix.market }} full
       - name: Optimise
         if: steps.skip.outputs.skip != '1'
-        run: PYTHONPATH=src python src/optimize.py ${{ matrix.market }} ${{ github.event.inputs.only }}
+        run: mkdir -p results && PYTHONPATH=src python src/optimize.py ${{ matrix.market }} ${{ github.event.inputs.only }}
       - name: Commit results
         if: steps.skip.outputs.skip != '1'
         run: |

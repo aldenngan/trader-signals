@@ -15,6 +15,7 @@ def _simulate(O, H, L, C, TR, has_trail, sig_t, sig_j, stop_px, cost, max_stop, 
     out_r = np.zeros(n, np.float64)
     out_open = np.zeros(n, np.int8)
     out_stop = np.zeros(n, np.float64)
+    out_risk = np.zeros(n, np.float64)
     busy_until = np.full(O.shape[1], -1, np.int64)
     for k in range(n):
         t0 = sig_t[k]
@@ -112,8 +113,9 @@ def _simulate(O, H, L, C, TR, has_trail, sig_t, sig_j, stop_px, cost, max_stop, 
         out_r[k] = ret / (risk / ep)
         out_open[k] = 1 if still_open else 0
         out_stop[k] = st
+        out_risk[k] = risk / ep
         busy_until[j] = xt
-    return out_et, out_xt, out_ret, out_r, out_open, out_stop
+    return out_et, out_xt, out_ret, out_r, out_open, out_stop, out_risk
 
 
 def run(F, strat, cost, start=None, end=None):
@@ -144,7 +146,7 @@ def run(F, strat, cost, start=None, end=None):
     if "_arr" not in F:
         F["_arr"] = {k: np.ascontiguousarray(F[k].values, dtype=np.float64) for k in "OHLC"}
     A = F["_arr"]
-    et, xt, ret, r, op, st = _simulate(A["O"], A["H"], A["L"], A["C"], TR, has_trail, sig_t, sig_j, stop_px,
+    et, xt, ret, r, op, st, rk = _simulate(A["O"], A["H"], A["L"], A["C"], TR, has_trail, sig_t, sig_j, stop_px,
                                        cost, ex["max_stop"], ex["tp_R"], ex["partial_R"], ex["partial_frac"],
                                        ex["time_days"], ex["time_gain"], ex["max_hold"], last_t)
     m = et >= 0
@@ -152,7 +154,7 @@ def run(F, strat, cost, start=None, end=None):
     df = pd.DataFrame({
         "ticker": cols[sig_j[m]], "j": sig_j[m], "sig_date": dates[sig_t[m]], "entry_date": dates[et[m]],
         "exit_date": dates[xt[m]], "et": et[m], "xt": xt[m], "ret": ret[m], "R": r[m], "open": op[m].astype(bool),
-        "stop": st[m], "score": score[m], "hold": (xt[m] - et[m] + 1),
+        "stop": st[m], "risk": rk[m], "score": score[m], "hold": (xt[m] - et[m] + 1),
     })
     return df
 
@@ -174,24 +176,40 @@ def stats(tr):
     )
 
 
-def portfolio(tr, C, max_pos=10, start=None):
-    """Equal-weight portfolio: each new trade gets 1/max_pos of current equity; signals ranked by score.
-    Marked to market daily on closes. Returns equity Series and summary."""
+def portfolio(tr, C, max_pos=20, start=None, risk=0.01, max_w=0.15, rank="score"):
+    """Risk-based portfolio: each trade risks `risk` of equity (size = risk / stop distance, capped at max_w),
+    at most `max_pos` positions, no leverage. Signals on the same day are taken in `rank` order.
+    Marked to market daily on closes."""
     if tr is None or len(tr) == 0:
         return None, {}
     dates = C.index
     Cv = C.values
-    tr = tr.sort_values(["et", "score"], ascending=[True, False])
+    tr = tr.copy()
+    if rank == "score":
+        tr["_k"] = -tr["score"]
+    elif rank == "lowrisk":
+        tr["_k"] = tr["risk"]
+    else:
+        tr["_k"] = np.random.default_rng(0).random(len(tr))
+    tr = tr.sort_values(["et", "_k"])
     by_day = {}
     for row in tr.itertuples(index=False):
         by_day.setdefault(row.et, []).append(row)
     t0 = int(tr["et"].min()) if start is None else int(np.searchsorted(dates.values, np.datetime64(pd.Timestamp(start))))
     cash = 1.0
-    pos = []  # (row, shares_value_at_entry, entry_close_ref)
+    pos = []
     eq = np.full(len(dates), np.nan)
     expo = np.zeros(len(dates))
+
+    def mtm_value(pos, t):
+        v = 0.0
+        for (row, alloc) in pos:
+            ce = Cv[row.et, row.j]
+            ct = Cv[t, row.j]
+            v += alloc * (ct / ce) if (ce > 0 and ct > 0) else alloc
+        return v
+
     for t in range(t0, len(dates)):
-        # exits at today's exit price (approx: use realized return)
         keep = []
         for (row, alloc) in pos:
             if row.xt == t:
@@ -199,40 +217,29 @@ def portfolio(tr, C, max_pos=10, start=None):
             else:
                 keep.append((row, alloc))
         pos = keep
-        # equity before entries (mark to market at previous close basis)
-        mtm = 0.0
-        for (row, alloc) in pos:
-            j = row.j
-            ce = Cv[row.et, j]
-            ct = Cv[t, j]
-            mtm += alloc * (ct / ce) if (ce > 0 and ct > 0) else alloc
-        equity = cash + mtm
+        equity = cash + mtm_value(pos, t - 1 if t > 0 else t)
+        held = {p[0].j for p in pos}
         for row in by_day.get(t, []):
-            if len(pos) >= max_pos:
+            if len(pos) >= max_pos or cash <= equity * 0.01:
                 break
-            if any(p[0].j == row.j for p in pos):
+            if row.j in held:
                 continue
-            alloc = min(cash, equity / max_pos)
-            if alloc <= equity * 0.02:
-                break
+            w = min(max_w, risk / row.risk) if row.risk > 0 else max_w
+            alloc = min(cash, equity * w)
             cash -= alloc
             if row.xt == t:
-                cash += alloc * (1 + row.ret)
+                cash += alloc * (1 + (row.ret if np.isfinite(row.ret) else 0.0))
             else:
                 pos.append((row, alloc))
-        mtm = 0.0
-        for (row, alloc) in pos:
-            j = row.j
-            ce = Cv[row.et, j]
-            ct = Cv[t, j]
-            mtm += alloc * (ct / ce) if (ce > 0 and ct > 0) else alloc
-        eq[t] = cash + mtm
-        expo[t] = mtm / eq[t] if eq[t] > 0 else 0
+                held.add(row.j)
+        m = mtm_value(pos, t)
+        eq[t] = cash + m
+        expo[t] = m / eq[t] if eq[t] > 0 else 0
     e = pd.Series(eq, index=dates).dropna()
     if len(e) < 50:
         return e, {}
     yrs = (e.index[-1] - e.index[0]).days / 365.25
-    cagr = e.iloc[-1] ** (1 / yrs) - 1 if yrs > 0 else np.nan
+    cagr = e.iloc[-1] ** (1 / yrs) - 1 if yrs > 0 and e.iloc[-1] > 0 else -1.0
     dd = (e / e.cummax() - 1).min()
     dr = e.pct_change().dropna()
     sharpe = dr.mean() / dr.std() * np.sqrt(252) if dr.std() > 0 else np.nan
