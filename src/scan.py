@@ -8,7 +8,7 @@ import pandas as pd
 import data as D
 import features as FT
 import backtest as BT
-from strategies import STRATEGIES, trend_template
+from strategies import STRATEGIES, trend_template, jlaw_edges
 from optimize import clean_json
 
 LOOKBACK_TRADES = 260  # simulate positions opened during roughly the last year
@@ -51,6 +51,7 @@ def main(market):
         return dict(ticker=tk, name=names.get(tk, ""), close=g("C"), rs=g("RS"), adr=g("ADR20"),
                     dv50=g("DV50"), chg=float(C.iat[t, j] / C.iat[t - 1, j] - 1) if C.iat[t - 1, j] > 0 else None)
 
+    edges = jlaw_edges(F)
     for key, spec in STRATEGIES.items():
         r = res["strategies"].get(key)
         if not r:
@@ -66,7 +67,8 @@ def main(market):
             floor = c * (1 - st["exit"]["max_stop"])
             stop = max(stop, floor) if stop < c else floor
             out["buy"].append(dict(info(tk), strategy=key, stop=stop, stop_pct=stop / c - 1,
-                                   score=float(st["score"].iat[-1, j]) if np.isfinite(st["score"].iat[-1, j]) else None))
+                                   score=float(st["score"].iat[-1, j]) if np.isfinite(st["score"].iat[-1, j]) else None,
+                                   edges=[k for k, e in edges.items() if bool(e.iat[-1, j])]))
         if len(tr):
             ex = tr[(tr.xt == last_t) & (~tr.open)]
             for row in ex.itertuples():

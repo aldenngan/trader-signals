@@ -167,7 +167,45 @@ META_PB_GRID = dict(sl=[1.5, 2.0], tp=[3.0, 4.5, 0], trail=[False, True], rs=[0,
                     reg=["none", "50"])
 
 
+def jlaw_edges(F):
+    """Independent technical edges (J Law 多重優勢). Each is a bool panel."""
+    C, H, L, V = F["C"], F["H"], F["L"], F["V"]
+    r10 = (H.rolling(10).max() - L.rolling(10).min()).shift(1) / C.shift(1)
+    return {
+        "趨勢排列": (F["EMA20"] > F["EMA50"]) & (F["EMA50"] > F["EMA200"]) & (C > F["EMA20"]),
+        "第二階段": trend_template(F, 0),
+        "相對強度領先": F["RS"] >= 85,
+        "接近52周高": C >= 0.9 * F["HI52"],
+        "波幅收窄": r10 <= 0.10,
+        "成交萎縮後": F["V20"].shift(1) < F["V50"].shift(1),
+        "放量": V >= 1.5 * F["V50"],
+        "動力": (F["RSI14"] > 55) & (F["RSI14"] > F["RSI14"].shift(1)),
+        "強勢股": F["R63"] >= 0.25,
+        "收市強": close_pos(F) >= 0.7,
+        "大市順風": bcast(F["REG50"], C),
+    }
+
+
+def jlaw_multi_edge(F, p):
+    C, H, L = F["C"], F["H"], F["L"]
+    edges = jlaw_edges(F)
+    score = sum(e.fillna(False).astype("int8") for e in edges.values())
+    breakout = C > H.rolling(p["lb"]).max().shift(1)
+    reclaim = (L < F["EMA21"]) & (C > F["EMA21"]) & (C > F["O"])
+    trig = breakout | reclaim if p["trig"] == "both" else breakout
+    sig = trig & (score >= p["k"]) & F["LIQ"]
+    stop = np.fmax(L.rolling(10).min(), C * (1 - p["stop"]))
+    return dict(sig=sig, stop=stop, trail=F[p["trail"]],
+                exit=dict(max_stop=p["stop"], time_days=0, time_gain=0, partial_R=p["pR"], partial_frac=0.5,
+                          tp_R=0, max_hold=250), score=score.astype("float32") * 100 + F["RS"])
+
+
+JLAW_ME_GRID = dict(k=[6, 7, 8, 9], lb=[10, 20], trig=["breakout", "both"], stop=[0.06, 0.08],
+                    trail=["EMA21", "SMA50"], pR=[0, 3])
+
+
 STRATEGIES = {
+    "jlaw_multi_edge": dict(fn=jlaw_multi_edge, grid=JLAW_ME_GRID, name="J Law 多重優勢", trader="J Law"),
     "minervini_vcp": dict(fn=minervini_vcp, grid=MINERVINI_GRID, name="Minervini VCP 突破",
                           trader="Mark Minervini"),
     "livermore_pivot": dict(fn=livermore_pivot, grid=LIVERMORE_GRID, name="Livermore 關鍵點突破",
