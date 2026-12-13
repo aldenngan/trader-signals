@@ -1,0 +1,7 @@
+pandas>=2.2
+numpy>=1.26
+numba>=0.60
+yfinance>=0.2.54
+pyarrow>=15
+openpyxl>=3.1
+requests>=2.31

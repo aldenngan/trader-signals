@@ -1,0 +1,186 @@
+"""Rule-based strategies distilled from Minervini, Livermore, Martin Luk and J Law (M.E.T.A.).
+
+Every strategy returns, for a parameter set:
+  sig   : bool panel, True on the close where the setup triggers (entry = next day's open)
+  stop  : initial stop price panel (valid on signal days)
+  trail : panel; exit at next open once Close < trail (None = no trailing rule)
+  exit  : dict of extra exit rules (tp_R, partial_R, partial_frac, time_days, time_gain, max_hold, max_stop)
+  score : panel used to rank signals when there are more signals than portfolio slots
+"""
+import itertools
+import numpy as np
+from features import bcast
+
+
+def _regime(F, mode):
+    if mode == "none":
+        return True
+    s = F["REG50"] if mode == "50" else (F["REG200"] if mode == "200" else F["REG50"] & F["REG200"])
+    return bcast(s, F["C"])
+
+
+def trend_template(F, rs_min):
+    C = F["C"]
+    return ((C > F["SMA150"]) & (C > F["SMA200"]) & (F["SMA150"] > F["SMA200"]) &
+            (F["SMA200"] > F["SMA200"].shift(21)) & (F["SMA50"] > F["SMA150"]) & (C > F["SMA50"]) &
+            (C >= 1.3 * F["LO52"]) & (C >= 0.75 * F["HI52"]) & (F["RS"] >= rs_min))
+
+
+def close_pos(F):
+    rng = (F["H"] - F["L"]).replace(0, np.nan)
+    return (F["C"] - F["L"]) / rng
+
+
+# ---------------------------------------------------------------- Minervini
+def minervini_vcp(F, p):
+    C, H, L, V = F["C"], F["H"], F["L"], F["V"]
+    n = p["base"]
+    pivot = H.rolling(n).max().shift(1)
+    blow = L.rolling(n).min().shift(1)
+    depth = (pivot - blow) / pivot
+    r10 = (H.rolling(10).max() - L.rolling(10).min()).shift(1) / C.shift(1)
+    tight = r10 <= p["tight"]
+    contraction = r10 < 0.5 * depth                      # last leg much tighter than whole base
+    dryup = F["V20"].shift(1) < F["V50"].shift(1)        # volume drying up in the base
+    brk = (C > pivot) & (V >= p["vol"] * F["V50"]) & (close_pos(F) >= 0.5)
+    sig = (trend_template(F, p["rs"]) & (depth <= p["depth"]) & tight & contraction & dryup & brk &
+           F["LIQ"] & _regime(F, p["reg"]))
+    stop = np.fmax(L.rolling(10).min(), C * (1 - p["stop"]))
+    trail = F["SMA50"] if p["trail"] == "sma50" else F["EMA21"]
+    return dict(sig=sig, stop=stop, trail=trail,
+                exit=dict(max_stop=p["stop"], time_days=0, time_gain=0, partial_R=p["pR"], partial_frac=0.5,
+                          tp_R=0, max_hold=250), score=F["RS"])
+
+
+MINERVINI_GRID = dict(base=[30, 50], depth=[0.25, 0.35], tight=[0.08, 0.12], vol=[1.4], rs=[70, 85],
+                      stop=[0.08], trail=["sma50", "ema21"], pR=[0, 3], reg=["none", "50"])
+
+
+# ---------------------------------------------------------------- Livermore
+def livermore_pivot(F, p):
+    C, H, L, V = F["C"], F["H"], F["L"], F["V"]
+    n = p["cons"]
+    rng = (H.rolling(n).max() - L.rolling(n).min()).shift(1) / C.shift(1)
+    lolr = (C > F["SMA200"]) & (F["SMA50"] > F["SMA200"])        # line of least resistance is up
+    new_high = C > F["HI52"].shift(1)                             # pivotal point: through prior 52w high
+    sig = lolr & new_high & (rng <= p["rng"]) & (V >= p["vol"] * F["V50"]) & F["LIQ"] & _regime(F, p["reg"])
+    stop = np.fmax(L.rolling(n).min().shift(1), C * (1 - p["stop"]))
+    trail = L.rolling(p["trailN"]).min().shift(1)                # natural reaction: close below N-day low
+    return dict(sig=sig, stop=stop, trail=trail,
+                exit=dict(max_stop=p["stop"], time_days=p["act"], time_gain=0.0, partial_R=0, partial_frac=0,
+                          tp_R=0, max_hold=250), score=F["RS"])
+
+
+LIVERMORE_GRID = dict(cons=[20, 40], rng=[0.12, 0.20], vol=[1.3, 1.8], stop=[0.06, 0.10], trailN=[20, 40],
+                      act=[0, 5], reg=["none", "200"])
+
+
+# ---------------------------------------------------------------- Martin Luk
+def luk_strong(F, p):
+    return ((F["ADR20"] >= p["adr"]) & ((F["R63"] >= 0.3) | (F["R126"] >= 0.3) | (F["R21"] >= 0.3)) &
+            (F["RS"] >= p["rs"]) & F["LIQ"])
+
+
+def luk_breakout(F, p):
+    C, H, L, V = F["C"], F["H"], F["L"], F["V"]
+    conv = ((F["EMA9"] - F["EMA21"]).abs() / C).shift(1) <= 0.03
+    up = (F["EMA21"] > F["EMA50"]) & (C > F["EMA50"])
+    r3 = (H.rolling(3).max() - L.rolling(3).min()).shift(1) / C.shift(1) * 100
+    tight = r3 <= p["tight"] * F["ADR20"].shift(1)
+    brk = (C > H.rolling(p["lb"]).max().shift(1)) & (V >= 1.2 * F["V50"]) & (close_pos(F) >= 0.6)
+    sig = luk_strong(F, p) & conv & up & tight & brk & _regime(F, p["reg"])
+    stop = np.fmax(L, C * (1 - p["cap"]))                        # breakout-day low (capped)
+    return dict(sig=sig, stop=stop, trail=F[p["trail"]],
+                exit=dict(max_stop=p["cap"], time_days=0, time_gain=0, partial_R=p["pR"], partial_frac=0.33,
+                          tp_R=0, max_hold=120), score=F["RS"])
+
+
+LUK_BO_GRID = dict(adr=[3.5, 5], rs=[85, 95], tight=[1.5, 2.5], lb=[10, 20], cap=[0.05, 0.08],
+                   trail=["EMA9", "EMA21"], pR=[0, 3], reg=["none", "50"])
+
+
+def luk_pullback(F, p):
+    C, L, O = F["C"], F["L"], F["O"]
+    ma = F[p["ma"]]
+    trend = (F["EMA21"] > F["EMA50"]) & (F["EMA50"] > F["EMA50"].shift(10)) & (C > F["EMA50"])
+    reclaim = (L < ma) & (C > ma) & (C > O) & (close_pos(F) >= 0.5) & (C.shift(1) > ma.shift(1) * 0.97)
+    sig = luk_strong(F, p) & trend & reclaim & _regime(F, p["reg"])
+    stop = np.fmax(L * 0.995, C * (1 - p["cap"]))
+    return dict(sig=sig, stop=stop, trail=F[p["trail"]],
+                exit=dict(max_stop=p["cap"], time_days=0, time_gain=0, partial_R=p["pR"], partial_frac=0.33,
+                          tp_R=0, max_hold=120), score=F["RS"])
+
+
+LUK_PB_GRID = dict(adr=[3.5, 5], rs=[80, 90], ma=["EMA9", "EMA21"], cap=[0.05, 0.08],
+                   trail=["EMA9", "EMA21"], pR=[0, 3], reg=["none", "50"])
+
+
+def luk_ep(F, p):
+    C, O, L, V = F["C"], F["O"], F["L"], F["V"]
+    gap = O >= C.shift(1) * (1 + p["gap"])
+    sig = (gap & (V >= p["vol"] * F["V50"]) & (C >= O) & (close_pos(F) >= 0.5) & F["LIQ"] &
+           (C > F["SMA200"] if p["above200"] else True) & _regime(F, p["reg"]))
+    stop = np.fmax(L, C * (1 - p["cap"]))
+    return dict(sig=sig, stop=stop, trail=F[p["trail"]],
+                exit=dict(max_stop=p["cap"], time_days=0, time_gain=0, partial_R=p["pR"], partial_frac=0.33,
+                          tp_R=0, max_hold=120), score=V / F["V50"])
+
+
+LUK_EP_GRID = dict(gap=[0.06, 0.10], vol=[2.5, 4], cap=[0.08, 0.12], trail=["EMA9", "EMA21"], pR=[0, 3],
+                   above200=[False, True], reg=["none", "50"])
+
+
+# ---------------------------------------------------------------- J Law M.E.T.A.
+def _meta_core(F):
+    stack = (F["EMA20"] > F["EMA50"]) & (F["EMA50"] > F["EMA200"]) & (F["C"] > F["EMA50"])
+    mom = (F["RSI14"] > 50) & (F["RSI14"] > F["RSI14"].shift(1))
+    return stack & mom & F["LIQ"]
+
+
+def meta_breakout(F, p):
+    C, H = F["C"], F["H"]
+    sig = (_meta_core(F) & (F["V"] > p["vol"] * F["V20"]) & (C > H.rolling(10).max().shift(1)) &
+           (F["RS"] >= p["rs"]) & _regime(F, p["reg"]))
+    stop = C - p["sl"] * F["ATR14"]
+    return dict(sig=sig, stop=stop, trail=(F["EMA20"] if p["trail"] else None),
+                exit=dict(max_stop=0.25, time_days=0, time_gain=0, partial_R=0, partial_frac=0,
+                          tp_R=p["tp"] / p["sl"] if p["tp"] else 0, max_hold=120), score=F["RS"])
+
+
+META_BO_GRID = dict(vol=[1.2], sl=[1.5, 2.0], tp=[3.0, 4.5, 0], trail=[False, True], rs=[0, 70], reg=["none", "50"])
+
+
+def meta_pullback(F, p):
+    C, L = F["C"], F["L"]
+    t20 = (L <= F["EMA20"] * 1.005) & (C > F["EMA20"])
+    t50 = (L <= F["EMA50"] * 1.008) & (C > F["EMA50"])
+    sig = _meta_core(F) & (t20 | t50) & (F["RS"] >= p["rs"]) & _regime(F, p["reg"])
+    if p["vol"]:
+        sig = sig & (F["V"] > 1.2 * F["V20"])
+    stop = C - p["sl"] * F["ATR14"]
+    return dict(sig=sig, stop=stop, trail=(F["EMA50"] if p["trail"] else None),
+                exit=dict(max_stop=0.25, time_days=0, time_gain=0, partial_R=0, partial_frac=0,
+                          tp_R=p["tp"] / p["sl"] if p["tp"] else 0, max_hold=120), score=F["RS"])
+
+
+META_PB_GRID = dict(sl=[1.5, 2.0], tp=[3.0, 4.5, 0], trail=[False, True], rs=[0, 70], vol=[False, True],
+                    reg=["none", "50"])
+
+
+STRATEGIES = {
+    "minervini_vcp": dict(fn=minervini_vcp, grid=MINERVINI_GRID, name="Minervini VCP 突破",
+                          trader="Mark Minervini"),
+    "livermore_pivot": dict(fn=livermore_pivot, grid=LIVERMORE_GRID, name="Livermore 關鍵點突破",
+                            trader="Jesse Livermore"),
+    "luk_breakout": dict(fn=luk_breakout, grid=LUK_BO_GRID, name="Martin Luk 收窄突破", trader="Martin Luk"),
+    "luk_pullback": dict(fn=luk_pullback, grid=LUK_PB_GRID, name="Martin Luk 回調收復", trader="Martin Luk"),
+    "luk_ep": dict(fn=luk_ep, grid=LUK_EP_GRID, name="Martin Luk 跳空 EP", trader="Martin Luk"),
+    "meta_breakout": dict(fn=meta_breakout, grid=META_BO_GRID, name="J Law M.E.T.A. 突破", trader="J Law"),
+    "meta_pullback": dict(fn=meta_pullback, grid=META_PB_GRID, name="J Law M.E.T.A. 回調", trader="J Law"),
+}
+
+
+def grid(g):
+    keys = list(g)
+    for vals in itertools.product(*[g[k] for k in keys]):
+        yield dict(zip(keys, vals))

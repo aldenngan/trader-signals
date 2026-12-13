@@ -1,0 +1,57 @@
+name: Daily signal scan
+on:
+  workflow_dispatch:
+    inputs:
+      market:
+        description: "US or HK"
+        default: "US"
+  schedule:
+    - cron: "0 23 * * 1-5"   # 07:00 HKT Tue–Sat -> US close
+    - cron: "0 9 * * 1-5"    # 17:00 HKT Mon–Fri -> HK close
+permissions:
+  contents: write
+concurrency:
+  group: scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick market
+        id: m
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "0 9 * * 1-5" ]; then echo "m=HK" >> $GITHUB_OUTPUT; else echo "m=US" >> $GITHUB_OUTPUT; fi
+          else echo "m=${{ github.event.inputs.market }}" >> $GITHUB_OUTPUT; fi
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Restore universe / liquid list
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: scan-data-${{ steps.m.outputs.m }}-${{ github.run_id }}
+          restore-keys: scan-data-${{ steps.m.outputs.m }}-
+      - name: Universe (weekly refresh)
+        run: |
+          mkdir -p data
+          if [ ! -f data/universe_raw.csv ] || [ $(( $(date +%s) - $(stat -c %Y data/universe_raw.csv) )) -gt 600000 ]; then
+            PYTHONPATH=src python src/universe.py || true
+          fi
+      - name: Scan
+        run: PYTHONPATH=src python src/scan.py ${{ steps.m.outputs.m }}
+      - name: Save universe / liquid list
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/universe_raw.csv
+            data/liquid_*.txt
+          key: scan-data-${{ steps.m.outputs.m }}-${{ github.run_id }}
+      - name: Commit
+        run: |
+          git config user.name "signals-bot" && git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          git commit -m "Signals ${{ steps.m.outputs.m }} $(date -u +%F)" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

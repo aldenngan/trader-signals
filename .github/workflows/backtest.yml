@@ -1,0 +1,55 @@
+name: Backtest & optimise strategies
+on:
+  workflow_dispatch:
+    inputs:
+      market:
+        description: "US, HK or both"
+        default: "both"
+      only:
+        description: "comma-separated strategy keys (blank = all)"
+        default: ""
+  schedule:
+    - cron: "0 20 1 * *"   # 04:00 HKT on the 2nd of each month
+permissions:
+  contents: write
+concurrency:
+  group: backtest
+  cancel-in-progress: false
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        market: [US, HK]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip?
+        id: skip
+        run: |
+          M="${{ github.event.inputs.market || 'both' }}"
+          if [ "$M" != "both" ] && [ "$M" != "${{ matrix.market }}" ]; then echo "skip=1" >> $GITHUB_OUTPUT; fi
+      - uses: actions/setup-python@v5
+        if: steps.skip.outputs.skip != '1'
+        with: { python-version: "3.11", cache: pip }
+      - if: steps.skip.outputs.skip != '1'
+        run: pip install -r requirements.txt
+      - name: Universe
+        if: steps.skip.outputs.skip != '1'
+        run: mkdir -p data results && PYTHONPATH=src python src/universe.py
+      - name: Download full history
+        if: steps.skip.outputs.skip != '1'
+        run: PYTHONPATH=src python src/data.py ${{ matrix.market }} full
+      - name: Optimise
+        if: steps.skip.outputs.skip != '1'
+        run: PYTHONPATH=src python src/optimize.py ${{ matrix.market }} ${{ github.event.inputs.only }}
+      - name: Commit results
+        if: steps.skip.outputs.skip != '1'
+        run: |
+          mkdir -p docs/data && cp results/${{ matrix.market }}_results.json docs/data/
+          git config user.name "signals-bot" && git config user.email "actions@users.noreply.github.com"
+          git add results docs/data
+          git commit -m "Backtest results ${{ matrix.market }} $(date -u +%F)" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

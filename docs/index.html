@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大師交易信號平台｜港美股</title>
+<script src="vendor/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0f1419;--card:#171d24;--line:#26303b;--txt:#e6edf3;--mut:#8b98a5;--up:#2fbf71;--dn:#ef5350;--acc:#4ea1ff;--warn:#f0b429}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 -apple-system,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(15,20,25,.96);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1{font-size:17px;margin:0 12px 0 0}.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--mut);padding:6px 14px;cursor:pointer;font-size:14px}.seg button.on{background:var(--acc);color:#fff}
+nav a{color:var(--mut);margin-right:14px;text-decoration:none;font-size:13px}nav a:hover{color:var(--txt)}
+main{max-width:1200px;margin:0 auto;padding:16px}section{margin-bottom:28px}
+h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h3{font-size:14px;margin:16px 0 8px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.meta{color:var(--mut);font-size:12px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:20px}.kpi span{color:var(--mut);font-size:12px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mut);font-weight:500;cursor:pointer;position:sticky;top:0;background:var(--card)}th:first-child,td:first-child,td.l,th.l{text-align:left}
+tr:hover td{background:#1c242d}.up{color:var(--up)}.dn{color:var(--dn)}.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;background:#22303e;color:#9cc7ff}
+.ok{background:#173a28;color:#6fe3a2}.no{background:#3a2020;color:#ff9b9b}a.tk{color:var(--txt);text-decoration:none;font-weight:600}a.tk:hover{color:var(--acc)}
+.nm{color:var(--mut);font-size:12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
+select,label{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px}label{border:0;padding:0}
+.flt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.empty{color:var(--mut);padding:14px;text-align:center}
+details summary{cursor:pointer;color:var(--acc);margin:6px 0}.rules p{margin:6px 0}.rules li{margin:3px 0}.note{border-left:3px solid var(--warn);padding:8px 12px;background:#1f1c12;border-radius:6px;color:#e8d9a8;font-size:13px}
+canvas{max-height:380px}
+</style>
+</head>
+<body>
+<header>
+  <h1>大師交易信號平台</h1>
+  <div class="seg" id="mkt"><button data-m="US" class="on">美股</button><button data-m="HK">港股</button></div>
+  <nav><a href="#signals">今日信號</a><a href="#perf">策略成績</a><a href="#rules">策略規則</a><a href="#glossary">名詞解釋</a></nav>
+  <span class="meta" id="asof"></span>
+</header>
+<main>
+<section id="signals">
+  <div class="kpis" id="kpis"></div>
+  <div class="flt" style="margin-top:12px">
+    <select id="fs"><option value="">全部策略</option></select>
+    <label><input type="checkbox" id="fv" checked> 只顯示通過驗證嘅策略</label>
+  </div>
+  <div class="card"><h2>🟢 買入信號 <span class="meta">收市觸發，下一個交易日開市買入</span></h2><div class="tw" id="buy"></div></div>
+  <div class="card"><h2>🔴 賣出信號 <span class="meta">策略持倉今日觸發離場</span></h2><div class="tw" id="sell"></div></div>
+  <div class="card"><h2>📌 觀察名單 <span class="meta">Minervini 趨勢模板 + 收窄，距離突破位 5% 內，未突破</span></h2><div class="tw" id="watch"></div></div>
+  <div class="card"><details><summary>📂 策略模擬持倉（過去一年開倉、仍未離場）</summary><div class="tw" id="open"></div></details></div>
+</section>
+<section id="perf">
+  <h2>📊 策略 Backtest 成績</h2>
+  <div class="note" id="perfnote"></div>
+  <div class="card tw" id="perft"></div>
+  <div class="card"><h3>資金曲線（每筆倉位 = 資金 10%，最多同時 10 隻，對數刻度）</h3><canvas id="eq"></canvas></div>
+  <div class="card"><div class="flt"><b>逐年表現：</b><select id="ys"></select></div><div class="tw" id="yearly"></div>
+    <details><summary>參數搜尋：樣本內頭 8 名參數組合</summary><div class="tw" id="topp"></div></details></div>
+</section>
+<section id="rules" class="rules">
+  <h2>📘 策略規則</h2>
+  <div class="card"><b>Minervini VCP 突破</b>
+    <p>1）通過 8 項趨勢模板：股價高於 50/150/200 日線，50 &gt; 150 &gt; 200 日線，200 日線向上，比 52 周低位高 30% 以上，距離 52 周高位 25% 以內，相對強度（RS）排名夠高。<br>2）底部（30–50 日）回調幅度唔深，最後 10 日波幅明顯收窄，成交量萎縮。<br>3）收市突破底部高位，成交量大過 50 日平均 1.4 倍 → 買入。<br>止蝕：最近 10 日低位，最多 8%。離場：收市跌穿 50 日線／21 日 EMA；部分版本升到 3R 先沽一半。</p>
+    <p class="meta">例子：一隻股過去 40 日喺 $90–$100 上落，最後兩星期只係 $96–$100 窄幅行，成交越嚟越少；某日放量收 $101 → 信號，止蝕約 $96。</p></div>
+  <div class="card"><b>Livermore 關鍵點突破（Pivotal Point）</b>
+    <p>1）「最小阻力線」向上：股價高於 200 日線，50 日線高於 200 日線。<br>2）之前 20–40 日窄幅整固。<br>3）收市突破 52 周高位（關鍵點），成交放大 → 買入。<br>止蝕：整固區低位，最多 6–10%。離場：收市跌穿 N 日低位（「自然回調」變成趨勢改變）；部分版本：買入後 5 日仍然蝕錢就走（「股票表現唔啱就走」）。</p></div>
+  <div class="card"><b>Martin Luk（三種入市方法）</b>
+    <p>共通篩選：平均日波幅（ADR）夠大，過去 1／3／6 個月升 30% 以上，相對強度排名前列。</p>
+    <ul><li><b>收窄突破</b>：9/21 EMA 黏埋，前幾日窄幅，收市突破 10–20 日高位 → 買。止蝕：突破日低位（好窄）。離場：收市跌穿 9 或 21 EMA；可以 3R 先沽三分一。</li>
+    <li><b>回調收復</b>：強勢股回調，日內跌穿 9/21 EMA 後收返上去，收陽燭 → 買。止蝕：當日低位。</li>
+    <li><b>跳空 EP（Episodic Pivot）</b>：消息帶動高開 6–10% 以上，成交量 2.5–4 倍，收市守住 → 買。止蝕：當日低位。</li></ul>
+    <p class="meta">佢本人勝率大約兩成幾，靠細止蝕、大贏面賺錢：平均蝕 3%，平均賺 15%。</p></div>
+  <div class="card"><b>J Law M.E.T.A.</b>
+    <p>趨勢：EMA20 &gt; EMA50 &gt; EMA200；動力：RSI(14) &gt; 50 並向上。<br>突破：收市高過前 10 日高位，成交大過 20 日平均 1.2 倍。回調：低位掂到 EMA20／EMA50 後收返上去。<br>止蝕 1.5–2 × ATR(14)，止賺 3–4.5 × ATR，或者用均線跟蹤離場。</p></div>
+  <div class="note">方法說明：2011–2019 年做「樣本內」搵最好參數；2020 年至今做「樣本外」驗證，呢段數據完全冇用嚟揀參數。每筆交易已扣成本（美股來回 0.15%、港股 0.35%，包括印花稅）。股票範圍係現時上市、50 日平均成交額達標（美股 ≥ US$500 萬、港股 ≥ HK$1,000 萬）、股價 ≥ $1 嘅股票。已退市股票冇計入（存活者偏差），所以 backtest 成績會偏樂觀。只供研究參考，唔構成投資建議。</div>
+</section>
+<section id="glossary" class="rules">
+  <h2>📖 名詞解釋（附簡單例子）</h2>
+  <div class="card">
+  <p><b>勝率</b>：賺錢交易佔幾多。例：做 10 單，3 單賺 → 勝率 30%。</p>
+  <p><b>賺蝕比（Payoff）</b>：平均每單賺幾多 ÷ 平均每單蝕幾多。例：平均賺 15%、平均蝕 3% → 5 倍。勝率低都可以好賺。</p>
+  <p><b>期望值</b>：平均每單交易回報。例：勝率 30% × 15% − 70% × 3% = +2.4%／單。</p>
+  <p><b>PF（Profit Factor）</b>：總賺 ÷ 總蝕。大過 1 先有錢賺；1.5 以上算唔錯。</p>
+  <p><b>R</b>：以止蝕距離做單位。例：$100 買、$95 止蝕，風險 = $5 = 1R；升到 $115 就係 +3R。</p>
+  <p><b>樣本外（OOS）</b>：調參數時冇用過嘅數據。好似模擬試卷做得好，仲要正式考試（未見過嘅題目）都合格先算數。</p>
+  <p><b>CAGR／最大回撤</b>：組合每年複合回報；資金由高位最多跌咗幾多。</p>
+  <p><b>RS（相對強度）</b>：過去 3–12 個月表現喺全市場嘅百分位排名，99 = 最強 1%。</p>
+  <p><b>ADR</b>：過去 20 日平均每日（最高÷最低−1），即係每日大概上落幾多 %。</p>
+  </div>
+</section>
+</main>
+<script>
+const S={m:'US',sig:{},res:{}};
+const pct=(x,d=1)=>x==null?'–':(x*100).toFixed(d)+'%';
+const num=(x,d=2)=>x==null?'–':Number(x).toFixed(d);
+const cls=x=>x==null?'':(x>0?'up':(x<0?'dn':''));
+const big=x=>x==null?'–':(x>=1e9?(x/1e9).toFixed(1)+'B':(x/1e6).toFixed(0)+'M');
+function tvLink(t){const s=t.endsWith('.HK')?'HKEX:'+parseInt(t):t.replace('-','.');return `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s)}`}
+const SN=k=>(S.res[S.m]?.strategies?.[k]?.name)||k;
+function passed(k){const e=S.res[S.m]?.ensemble;return e?e.members.includes(k):false}
+async function load(m){
+  if(!S.sig[m]){try{S.sig[m]=await (await fetch(`data/${m}_signals.json?`+Date.now())).json()}catch(e){S.sig[m]=null}}
+  if(!S.res[m]){try{S.res[m]=await (await fetch(`data/${m}_results.json?`+Date.now())).json()}catch(e){S.res[m]=null}}
+}
+function table(el,cols,rows){
+  const box=document.getElementById(el);
+  if(!rows.length){box.innerHTML='<div class="empty">今日冇</div>';return}
+  let sortK=null,asc=false;
+  const draw=()=>{
+    let r=[...rows];if(sortK!=null){const c=cols[sortK];r.sort((a,b)=>{const x=c.v(a),y=c.v(b);return (x>y?1:x<y?-1:0)*(asc?1:-1)})}
+    box.innerHTML='<table><thead><tr>'+cols.map((c,i)=>`<th class="${c.l?'l':''}" data-i="${i}">${c.h}</th>`).join('')+'</tr></thead><tbody>'+
+      r.map(x=>'<tr>'+cols.map(c=>`<td class="${c.l?'l':''} ${c.c?c.c(x):''}">${c.f?c.f(x):c.v(x)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+    box.querySelectorAll('th').forEach(th=>th.onclick=()=>{const i=+th.dataset.i;asc=sortK===i?!asc:false;sortK=i;draw()});
+  };draw();
+}
+const tkCol={h:'股票',l:1,v:x=>x.ticker,f:x=>`<a class="tk" target="_blank" href="${tvLink(x.ticker)}">${x.ticker.replace('.HK','')}</a> <span class="nm">${x.name||''}</span>`};
+const stCol={h:'策略',l:1,v:x=>SN(x.strategy),f:x=>`<span class="tag ${passed(x.strategy)?'ok':''}">${SN(x.strategy)}</span>`};
+function filt(rows){const fs=document.getElementById('fs').value,fv=document.getElementById('fv').checked;
+  return rows.filter(r=>(!fs||r.strategy===fs)&&(!fv||passed(r.strategy)))}
+function render(){
+  const m=S.m,g=S.sig[m],r=S.res[m];
+  document.getElementById('asof').textContent=g?`數據日期 ${g.asof}｜監測 ${g.universe} 隻股票`:'未有數據';
+  const fs=document.getElementById('fs');const cur=fs.value;
+  fs.innerHTML='<option value="">全部策略</option>'+Object.entries(r?.strategies||{}).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');fs.value=cur;
+  if(!r?.ensemble){document.getElementById('fv').checked=false}
+  const buy=filt(g?.buy||[]),sell=filt(g?.sell||[]),open=filt(g?.open||[]);
+  document.getElementById('kpis').innerHTML=[['買入信號',buy.length],['賣出信號',sell.length],['觀察名單',(g?.watch||[]).length],['模擬持倉',open.length],
+    ['通過驗證策略',(r?.ensemble?.members||[]).length+' / '+Object.keys(r?.strategies||{}).length]].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
+  table('buy',[stCol,tkCol,{h:'收市',v:x=>x.close,f:x=>num(x.close)},{h:'今日',v:x=>x.chg,f:x=>pct(x.chg),c:x=>cls(x.chg)},
+    {h:'止蝕',v:x=>x.stop,f:x=>num(x.stop)},{h:'止蝕%',v:x=>x.stop_pct,f:x=>pct(x.stop_pct),c:()=>'dn'},{h:'RS',v:x=>x.rs,f:x=>num(x.rs,0)},
+    {h:'ADR',v:x=>x.adr,f:x=>num(x.adr,1)+'%'},{h:'50日成交額',v:x=>x.dv50,f:x=>big(x.dv50)}],buy);
+  table('sell',[stCol,tkCol,{h:'收市',v:x=>x.close,f:x=>num(x.close)},{h:'買入日',v:x=>x.entry_date},{h:'持有日數',v:x=>x.hold},
+    {h:'回報',v:x=>x.ret,f:x=>pct(x.ret),c:x=>cls(x.ret)},{h:'原因',l:1,v:x=>x.reason}],sell);
+  table('watch',[tkCol,{h:'收市',v:x=>x.close,f:x=>num(x.close)},{h:'突破位',v:x=>x.pivot,f:x=>num(x.pivot)},{h:'距離',v:x=>x.dist,f:x=>pct(x.dist)},
+    {h:'10日波幅',v:x=>x.tight,f:x=>pct(x.tight)},{h:'RS',v:x=>x.rs,f:x=>num(x.rs,0)},{h:'50日成交額',v:x=>x.dv50,f:x=>big(x.dv50)}],g?.watch||[]);
+  table('open',[stCol,tkCol,{h:'買入日',v:x=>x.entry_date},{h:'買入價',v:x=>x.entry,f:x=>num(x.entry)},{h:'收市',v:x=>x.close,f:x=>num(x.close)},
+    {h:'止蝕',v:x=>x.stop,f:x=>num(x.stop)},{h:'浮動回報',v:x=>x.ret,f:x=>pct(x.ret),c:x=>cls(x.ret)},{h:'日數',v:x=>x.hold}],open);
+  renderPerf();
+}
+let chart;
+function renderPerf(){
+  const r=S.res[S.m];if(!r){document.getElementById('perft').innerHTML='<div class="empty">Backtest 未完成</div>';return}
+  document.getElementById('perfnote').innerHTML=`樣本內 ${r.is[0].slice(0,4)}–${r.is[1].slice(0,4)} 用嚟揀參數；樣本外 ${r.oos_start.slice(0,4)} 至今用嚟驗證。<b>通過驗證</b> = 樣本內同樣本外 PF 都大過 1.15，而且樣本外交易數量足夠。`;
+  const rows=Object.entries(r.strategies).map(([k,v])=>({k,...v}));
+  const cs=[{h:'策略',l:1,v:x=>x.name,f:x=>x.k==='_ens'?`<b>${x.name}</b>`:`${x.name} <span class="tag ${passed(x.k)?'ok':'no'}">${passed(x.k)?'通過':'未通過'}</span>`},
+    {h:'樣本內 交易數',v:x=>x.is_stats.n??'–'},{h:'勝率',v:x=>x.is_stats.win,f:x=>pct(x.is_stats.win)},{h:'期望值',v:x=>x.is_stats.exp,f:x=>pct(x.is_stats.exp,2),c:x=>cls(x.is_stats.exp)},{h:'PF',v:x=>x.is_stats.pf,f:x=>num(x.is_stats.pf)},
+    {h:'樣本外 交易數',v:x=>x.oos_stats.n??'–'},{h:'勝率',v:x=>x.oos_stats.win,f:x=>pct(x.oos_stats.win)},{h:'平均賺',v:x=>x.oos_stats.avg_win,f:x=>pct(x.oos_stats.avg_win)},{h:'平均蝕',v:x=>x.oos_stats.avg_loss,f:x=>pct(x.oos_stats.avg_loss)},
+    {h:'期望值',v:x=>x.oos_stats.exp,f:x=>pct(x.oos_stats.exp,2),c:x=>cls(x.oos_stats.exp)},{h:'PF',v:x=>x.oos_stats.pf,f:x=>num(x.oos_stats.pf)},{h:'平均持有',v:x=>x.oos_stats.hold,f:x=>num(x.oos_stats.hold,0)+'日'},
+    {h:'組合CAGR(樣本外)',v:x=>x.port_oos?.cagr,f:x=>pct(x.port_oos?.cagr),c:x=>cls(x.port_oos?.cagr)},{h:'最大回撤',v:x=>x.port_oos?.mdd,f:x=>pct(x.port_oos?.mdd),c:()=>'dn'},{h:'Sharpe',v:x=>x.port_oos?.sharpe,f:x=>num(x.port_oos?.sharpe)}];
+  if(r.ensemble)rows.push({k:'_ens',name:'⭐ 綜合（通過驗證策略合併）',is_stats:{},oos_stats:r.ensemble.stats,port_oos:r.ensemble.port_oos});
+  table('perft',cs,rows);
+  const ds=[];const col=['#4ea1ff','#2fbf71','#f0b429','#e26ad6','#ff7b54','#7ee0e8','#b4a7ff','#ffd166'];let i=0;
+  for(const [k,v] of Object.entries(r.strategies)){if(v.equity?.length)ds.push({label:v.name,data:v.equity.map(p=>({x:p[0],y:p[1]})),borderColor:col[i++%8],pointRadius:0,borderWidth:1.4})}
+  if(r.ensemble?.equity)ds.push({label:'⭐ 綜合',data:r.ensemble.equity.map(p=>({x:p[0],y:p[1]})),borderColor:'#fff',pointRadius:0,borderWidth:2.2});
+  if(r.benchmark)ds.push({label:'基準 '+r.benchmark.ticker,data:r.benchmark.equity.map(p=>({x:p[0],y:p[1]})),borderColor:'#888',borderDash:[5,4],pointRadius:0,borderWidth:1.5});
+  chart&&chart.destroy();
+  const labels=[...new Set(ds.flatMap(d=>d.data.map(p=>p.x)))].sort();
+  chart=new Chart(document.getElementById('eq'),{type:'line',data:{labels,datasets:ds},options:{spanGaps:true,animation:false,interaction:{mode:'nearest',intersect:false},
+    scales:{x:{type:'category',ticks:{color:'#8b98a5',maxTicksLimit:10},grid:{color:'#1e2630'}},
+    y:{type:'logarithmic',ticks:{color:'#8b98a5'},grid:{color:'#1e2630'}}},plugins:{legend:{labels:{color:'#e6edf3',boxWidth:12}}}}});
+  const ys=document.getElementById('ys');const cur=ys.value;ys.innerHTML=Object.entries(r.strategies).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
+  if(cur&&r.strategies[cur])ys.value=cur;renderYear();
+}
+function renderYear(){
+  const r=S.res[S.m];const k=document.getElementById('ys').value;const v=r.strategies[k];if(!v)return;
+  const rows=Object.entries(v.yearly||{}).map(([y,s])=>({y,...s}));
+  table('yearly',[{h:'年份',l:1,v:x=>x.y},{h:'交易數',v:x=>x.n},{h:'勝率',v:x=>x.win,f:x=>pct(x.win)},{h:'期望值',v:x=>x.exp,f:x=>pct(x.exp,2),c:x=>cls(x.exp)}],rows);
+  document.getElementById('topp').innerHTML='<p class="meta">最終參數：'+JSON.stringify(v.params)+`（共試咗 ${v.tried} 組）</p>`;
+  const t=document.createElement('div');document.getElementById('topp').appendChild(t);t.id='topp2';
+  table('topp2',[{h:'參數',l:1,v:x=>JSON.stringify(x.params)},{h:'交易數',v:x=>x.is_stats.n},{h:'勝率',v:x=>x.is_stats.win,f:x=>pct(x.is_stats.win)},
+    {h:'期望值',v:x=>x.is_stats.exp,f:x=>pct(x.is_stats.exp,2)},{h:'PF',v:x=>x.is_stats.pf,f:x=>num(x.is_stats.pf)},{h:'t值',v:x=>x.is_stats.t,f:x=>num(x.is_stats.t,1)}],v.top||[]);
+}
+document.querySelectorAll('#mkt button').forEach(b=>b.onclick=async()=>{document.querySelectorAll('#mkt button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.m=b.dataset.m;await load(S.m);render()});
+['fs','fv'].forEach(id=>document.getElementById(id).onchange=render);document.getElementById('ys').onchange=renderYear;
+(async()=>{await load('US');render()})();
+</script>
+</body>
+</html>
