@@ -51,6 +51,10 @@ def _simulate(O, H, L, C, TR, has_trail, sig_t, sig_j, stop_px, cost, max_stop, 
             h = H[d, j]
             lo = L[d, j]
             c = C[d, j]
+            if not (o > 0) or not (h > 0) or not (lo > 0):
+                o = c
+                h = c
+                lo = c
             if not (c > 0):  # missing bar: carry on
                 d += 1
                 if d - e > max_hold + 20:
@@ -99,6 +103,8 @@ def _simulate(O, H, L, C, TR, has_trail, sig_t, sig_j, stop_px, cost, max_stop, 
                     xp = nx if nx > 0 else c
                 break
             d += 1
+        if not (xp > 0):
+            xp = ep
         ret = realized + rem * (xp / ep - 1.0) - cost
         out_et[k] = e
         out_xt[k] = xt
@@ -189,7 +195,7 @@ def portfolio(tr, C, max_pos=10, start=None):
         keep = []
         for (row, alloc) in pos:
             if row.xt == t:
-                cash += alloc * (1 + row.ret)
+                cash += alloc * (1 + (row.ret if np.isfinite(row.ret) else 0.0))
             else:
                 keep.append((row, alloc))
         pos = keep

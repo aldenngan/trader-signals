@@ -53,7 +53,7 @@ def minervini_vcp(F, p):
 
 
 MINERVINI_GRID = dict(base=[30, 50], depth=[0.25, 0.35], tight=[0.08, 0.12], vol=[1.4], rs=[70, 85],
-                      stop=[0.08], trail=["sma50", "ema21"], pR=[0, 3], reg=["none", "50"])
+                      stop=[0.08], trail=["sma50", "ema21"], pR=[0, 3], reg=["none", "50", "both"])
 
 
 # ---------------------------------------------------------------- Livermore
@@ -72,7 +72,7 @@ def livermore_pivot(F, p):
 
 
 LIVERMORE_GRID = dict(cons=[20, 40], rng=[0.12, 0.20], vol=[1.3, 1.8], stop=[0.06, 0.10], trailN=[20, 40],
-                      act=[0, 5], reg=["none", "200"])
+                      act=[0, 5], reg=["none", "200", "both"])
 
 
 # ---------------------------------------------------------------- Martin Luk
@@ -96,7 +96,7 @@ def luk_breakout(F, p):
 
 
 LUK_BO_GRID = dict(adr=[3.5, 5], rs=[85, 95], tight=[1.5, 2.5], lb=[10, 20], cap=[0.05, 0.08],
-                   trail=["EMA9", "EMA21"], pR=[0, 3], reg=["none", "50"])
+                   trail=["EMA9", "EMA21"], pR=[0, 3], reg=["none", "50", "both"])
 
 
 def luk_pullback(F, p):
@@ -112,7 +112,7 @@ def luk_pullback(F, p):
 
 
 LUK_PB_GRID = dict(adr=[3.5, 5], rs=[80, 90], ma=["EMA9", "EMA21"], cap=[0.05, 0.08],
-                   trail=["EMA9", "EMA21"], pR=[0, 3], reg=["none", "50"])
+                   trail=["EMA9", "EMA21"], pR=[0, 3], reg=["none", "50", "both"])
 
 
 def luk_ep(F, p):
@@ -127,7 +127,7 @@ def luk_ep(F, p):
 
 
 LUK_EP_GRID = dict(gap=[0.06, 0.10], vol=[2.5, 4], cap=[0.08, 0.12], trail=["EMA9", "EMA21"], pR=[0, 3],
-                   above200=[False, True], reg=["none", "50"])
+                   above200=[False, True], reg=["none", "50", "both"])
 
 
 # ---------------------------------------------------------------- J Law M.E.T.A.
@@ -147,7 +147,7 @@ def meta_breakout(F, p):
                           tp_R=p["tp"] / p["sl"] if p["tp"] else 0, max_hold=120), score=F["RS"])
 
 
-META_BO_GRID = dict(vol=[1.2], sl=[1.5, 2.0], tp=[3.0, 4.5, 0], trail=[False, True], rs=[0, 70], reg=["none", "50"])
+META_BO_GRID = dict(vol=[1.2], sl=[1.5, 2.0], tp=[3.0, 4.5, 0], trail=[False, True], rs=[0, 70], reg=["none", "50", "both"])
 
 
 def meta_pullback(F, p):
@@ -164,7 +164,7 @@ def meta_pullback(F, p):
 
 
 META_PB_GRID = dict(sl=[1.5, 2.0], tp=[3.0, 4.5, 0], trail=[False, True], rs=[0, 70], vol=[False, True],
-                    reg=["none", "50"])
+                    reg=["none", "50", "both"])
 
 
 def jlaw_edges(F):
@@ -193,15 +193,15 @@ def jlaw_multi_edge(F, p):
     breakout = C > H.rolling(p["lb"]).max().shift(1)
     reclaim = (L < F["EMA21"]) & (C > F["EMA21"]) & (C > F["O"])
     trig = breakout | reclaim if p["trig"] == "both" else breakout
-    sig = trig & (score >= p["k"]) & F["LIQ"]
+    sig = trig & (score >= p["k"]) & F["LIQ"] & _regime(F, p["reg"])
     stop = np.fmax(L.rolling(10).min(), C * (1 - p["stop"]))
     return dict(sig=sig, stop=stop, trail=F[p["trail"]],
                 exit=dict(max_stop=p["stop"], time_days=0, time_gain=0, partial_R=p["pR"], partial_frac=0.5,
                           tp_R=0, max_hold=250), score=score.astype("float32") * 100 + F["RS"])
 
 
-JLAW_ME_GRID = dict(k=[6, 7, 8, 9], lb=[10, 20], trig=["breakout", "both"], stop=[0.06, 0.08],
-                    trail=["EMA21", "SMA50"], pR=[0, 3])
+JLAW_ME_GRID = dict(k=[7, 8, 9, 10], lb=[10, 20], trig=["breakout", "both"], stop=[0.06, 0.08],
+                    trail=["EMA21", "SMA50"], pR=[0, 3], reg=["none", "50", "both"])
 
 
 STRATEGIES = {

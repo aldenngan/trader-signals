@@ -142,7 +142,7 @@ function render(){
 let chart;
 function renderPerf(){
   const r=S.res[S.m];if(!r){document.getElementById('perft').innerHTML='<div class="empty">Backtest 未完成</div>';return}
-  document.getElementById('perfnote').innerHTML=`樣本內 ${r.is[0].slice(0,4)}–${r.is[1].slice(0,4)} 用嚟揀參數；樣本外 ${r.oos_start.slice(0,4)} 至今用嚟驗證。<b>通過驗證</b> = 樣本內同樣本外 PF 都大過 1.15，而且樣本外交易數量足夠。`;
+  document.getElementById('perfnote').innerHTML=`樣本內 ${r.is[0].slice(0,4)}–${r.is[1].slice(0,4)} 用嚟揀參數；樣本外 ${r.oos_start.slice(0,4)} 至今用嚟驗證。<b>通過驗證</b> = 樣本內同樣本外 PF 都大過 1.1、樣本外組合 CAGR 為正，而且樣本外交易數量足夠。參數以樣本內組合「CAGR ÷ 最大回撤」最高為準。`;
   const rows=Object.entries(r.strategies).map(([k,v])=>({k,...v}));
   const cs=[{h:'策略',l:1,v:x=>x.name,f:x=>x.k==='_ens'?`<b>${x.name}</b>`:`${x.name} <span class="tag ${passed(x.k)?'ok':'no'}">${passed(x.k)?'通過':'未通過'}</span>`},
     {h:'樣本內 交易數',v:x=>x.is_stats.n??'–'},{h:'勝率',v:x=>x.is_stats.win,f:x=>pct(x.is_stats.win)},{h:'期望值',v:x=>x.is_stats.exp,f:x=>pct(x.is_stats.exp,2),c:x=>cls(x.is_stats.exp)},{h:'PF',v:x=>x.is_stats.pf,f:x=>num(x.is_stats.pf)},

@@ -25,7 +25,26 @@ def rsi(c, n=14):
     return 100 - 100 / (1 + up / dn.replace(0, np.nan))
 
 
+def sanitize(panels):
+    """Fix common Yahoo data faults: missing opens, one-day price spikes, broken highs/lows."""
+    O, H, L, C, V = (panels[k].copy() for k in ["Open", "High", "Low", "Close", "Volume"])
+    r1 = C / C.shift(1)
+    r2 = C.shift(-1) / C
+    spike = ((r1 > 3) | (r1 < 1 / 3)) & ((r2 > 2.5) | (r2 < 0.4))   # jumps and immediately reverts
+    for p in (O, H, L, C, V):
+        p.mask(spike, inplace=True)
+    O = O.where(O > 0, C.shift(1))
+    H = np.fmax(H.where(H > 0), np.fmax(O, C))
+    L = np.fmin(L.where(L > 0), np.fmin(O, C))
+    O = O.clip(lower=L, upper=H)
+    bad = ~(C > 0)
+    for p in (O, H, L):
+        p.mask(bad, inplace=True)
+    return {"Open": O, "High": H, "Low": L, "Close": C, "Volume": V}
+
+
 def build(panels, market):
+    panels = sanitize(panels)
     O, H, L, C, V = (panels[k] for k in ["Open", "High", "Low", "Close", "Volume"])
     idx = INDEX[market]
     F = {"O": O, "H": H, "L": L, "C": C, "V": V}

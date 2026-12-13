@@ -34,15 +34,21 @@ def clean_json(o):
 
 
 def objective(s, min_n):
-    if s.get("n", 0) < min_n or not (s.get("pf", 0) > 1.0):
+    """Portfolio-level quality on in-sample: CAGR / |max drawdown| (MAR), needs enough trades and PF > 1."""
+    if s.get("n", 0) < min_n or not (s.get("pf", 0) > 1.0) or s.get("p_cagr") is None:
         return -1e9 + s.get("n", 0)
-    return s["t"]
+    return s["p_cagr"] / max(abs(s["p_mdd"]), 0.05)
 
 
-def evaluate(F, fn, p, cost, start, end):
+def evaluate(F, fn, p, cost, start, end, with_port=False):
     st = fn(F, p)
     tr = BT.run(F, st, cost, start=start, end=end)
-    return BT.stats(tr), tr, st
+    s = BT.stats(tr)
+    if with_port and s.get("n", 0) > 0:
+        C = F["C"] if end is None else F["C"].loc[:end]
+        _, pt = BT.portfolio(tr, C, start=start)
+        s["p_cagr"], s["p_mdd"] = pt.get("cagr"), pt.get("mdd")
+    return s, tr, st
 
 
 def search(F, key, market, n_sample=32, seed=7, log=None):
@@ -56,10 +62,10 @@ def search(F, key, market, n_sample=32, seed=7, log=None):
     def ev(p):
         k = json.dumps(p, sort_keys=True)
         if k not in tried:
-            s, _, _ = evaluate(F, fn, p, cost, IS_START, IS_END)
+            s, _, _ = evaluate(F, fn, p, cost, IS_START, IS_END, with_port=True)
             tried[k] = (p, s, objective(s, MIN_N[market]))
             if log:
-                log(f"  {key} {p} -> n={s.get('n')} win={s.get('win', 0):.2f} exp={s.get('exp', 0):.4f} pf={s.get('pf', 0):.2f} t={s.get('t', 0):.2f}")
+                log(f"  {key} {p} -> n={s.get('n')} win={s.get('win', 0):.2f} exp={s.get('exp', 0):.4f} pf={s.get('pf', 0):.2f} t={s.get('t', 0):.2f} cagr={s.get('p_cagr') or 0:.3f} mdd={s.get('p_mdd') or 0:.3f}")
         return tried[k][2]
 
     for p in combos[:n_sample]:
@@ -129,7 +135,8 @@ def main(market, only=None):
         log(f"== {key} BEST {best}\n   IS {s_is}\n   OOS {s_oos}\n   PORT {p_all} OOS {p_oos}")
     # ensemble of strategies that hold up out-of-sample
     good = [k for k, v in out["strategies"].items() if v["oos_stats"].get("n", 0) >= MIN_N[market] / 3
-            and v["oos_stats"].get("pf", 0) > 1.15 and v["is_stats"].get("pf", 0) > 1.15]
+            and (v["oos_stats"].get("pf") or 0) > 1.1 and (v["is_stats"].get("pf") or 0) > 1.1
+            and (v["port_oos"] or {}).get("cagr", -1) > 0]
     if good:
         tr = pd.concat([all_trades[k].assign(strategy=k) for k in good if len(all_trades[k])])
         tr = tr.sort_values(["ticker", "entry_date"]).drop_duplicates(["ticker", "entry_date"])
