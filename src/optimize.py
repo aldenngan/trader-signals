@@ -5,6 +5,7 @@ Selection uses IN-SAMPLE only (t-stat of trade returns, with minimum trade count
 out-of-sample numbers are reported, never used to pick parameters.
 """
 import json
+import os
 import random
 import sys
 import time
@@ -107,6 +108,10 @@ def main(market, only=None):
     cost = FT.COST[market]
     out = {"market": market, "generated": pd.Timestamp.utcnow().isoformat(), "is": [IS_START, IS_END],
            "oos_start": OOS_START, "cost": cost, "strategies": {}}
+    prev_path = f"results/{market}_results.json"
+    if only and os.path.exists(prev_path):   # partial re-run: keep the other strategies' results
+        prev = json.load(open(prev_path))
+        out["strategies"] = {k: v for k, v in prev.get("strategies", {}).items() if k in STRATEGIES}
     log_lines = []
 
     def log(s):
@@ -151,6 +156,10 @@ def main(market, only=None):
     good = [k for k, v in out["strategies"].items() if v["oos_stats"].get("n", 0) >= MIN_N[market] / 3
             and (v["oos_stats"].get("pf") or 0) > 1.1 and (v["is_stats"].get("pf") or 0) > 1.1
             and (v["port_oos"] or {}).get("cagr", -1) > 0]
+    for k in good:
+        if k not in all_trades:
+            st = STRATEGIES[k]["fn"](F, out["strategies"][k]["params"])
+            all_trades[k] = BT.run(F, st, cost, start=IS_START)
     if good:
         tr = pd.concat([all_trades[k].assign(strategy=k) for k in good if len(all_trades[k])])
         tr = tr.sort_values(["ticker", "entry_date"]).drop_duplicates(["ticker", "entry_date"])

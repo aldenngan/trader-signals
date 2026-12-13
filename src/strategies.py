@@ -204,7 +204,30 @@ JLAW_ME_GRID = dict(k=[7, 8, 9, 10], lb=[10, 20], trig=["breakout", "both"], sto
                     trail=["EMA21", "SMA50"], pR=[0, 3], reg=["none", "50", "both"])
 
 
+def master_combo(F, p):
+    """Confluence of the masters: a breakout trigger (M.E.T.A. 10-day breakout, Livermore 52w pivot or
+    Minervini base pivot) that ALSO scores >= k J Law edges, in a healthy market."""
+    C, H, L = F["C"], F["H"], F["L"]
+    edges = jlaw_edges(F)
+    score = sum(e.fillna(False).astype("int8") for e in edges.values())
+    meta = _meta_core(F) & (F["V"] > 1.2 * F["V20"]) & (C > H.rolling(10).max().shift(1))
+    liv = C > F["HI52"].shift(1)
+    vcp = C > H.rolling(40).max().shift(1)
+    trig = {"meta": meta, "any": meta | liv | vcp}[p["trig"]]
+    sig = trig & (score >= p["k"]) & (F["RS"] >= p["rs"]) & F["LIQ"] & _regime(F, p["reg"])
+    stop = C - p["sl"] * F["ATR14"] if p["stop"] == "atr" else np.fmax(L.rolling(10).min(), C * (1 - 0.08))
+    trail = None if p["trail"] == "none" else F[p["trail"]]
+    return dict(sig=sig, stop=stop, trail=trail,
+                exit=dict(max_stop=0.12, time_days=0, time_gain=0, partial_R=p["pR"], partial_frac=0.33,
+                          tp_R=0, max_hold=200), score=score.astype("float32") * 100 + F["RS"])
+
+
+COMBO_GRID = dict(trig=["meta", "any"], k=[6, 7, 8, 9], rs=[70, 85], stop=["atr", "low10"], sl=[2.0, 2.5],
+                  trail=["none", "SMA50", "EMA21"], pR=[0, 3], reg=["50", "both"])
+
+
 STRATEGIES = {
+    "master_combo": dict(fn=master_combo, grid=COMBO_GRID, name="⭐ 大師綜合（多重優勢突破）", trader="綜合"),
     "jlaw_multi_edge": dict(fn=jlaw_multi_edge, grid=JLAW_ME_GRID, name="J Law 多重優勢", trader="J Law"),
     "minervini_vcp": dict(fn=minervini_vcp, grid=MINERVINI_GRID, name="Minervini VCP 突破",
                           trader="Mark Minervini"),
