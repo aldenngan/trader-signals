@@ -1,354 +1,54 @@
-  jlaw_multi_edge {'k': 9, 'lb': 10, 'trig': 'both', 'stop': 0.08, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'} -> n=11784 win=0.33 exp=0.0072 pf=1.22 t=5.98 cagr=0.032 mdd=-0.354
-  jlaw_multi_edge {'k': 7, 'lb': 10, 'trig': 'both', 'stop': 0.06, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=65522 win=0.32 exp=0.0003 pf=1.02 t=1.46 cagr=-0.004 mdd=-0.486
-  jlaw_multi_edge {'k': 10, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 3, 'reg': '50'} -> n=3675 win=0.33 exp=0.0054 pf=1.15 t=3.13 cagr=0.023 mdd=-0.396
-  jlaw_multi_edge {'k': 8, 'lb': 20, 'trig': 'both', 'stop': 0.06, 'trail': 'EMA21', 'pR': 0, 'reg': '50'} -> n=35153 win=0.31 exp=-0.0002 pf=0.99 t=-0.50 cagr=-0.066 mdd=-0.553
-  jlaw_multi_edge {'k': 10, 'lb': 10, 'trig': 'both', 'stop': 0.06, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=5162 win=0.31 exp=-0.0005 pf=0.98 t=-0.40 cagr=-0.027 mdd=-0.534
-  jlaw_multi_edge {'k': 10, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 3, 'reg': 'none'} -> n=3711 win=0.33 exp=0.0057 pf=1.16 t=3.32 cagr=0.034 mdd=-0.364
-  jlaw_multi_edge {'k': 7, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': 'both'} -> n=27410 win=0.32 exp=0.0053 pf=1.18 t=8.04 cagr=-0.011 mdd=-0.357
-  jlaw_multi_edge {'k': 10, 'lb': 10, 'trig': 'both', 'stop': 0.08, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=5225 win=0.33 exp=0.0004 pf=1.01 t=0.27 cagr=-0.020 mdd=-0.508
-  jlaw_multi_edge {'k': 8, 'lb': 20, 'trig': 'breakout', 'stop': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=23828 win=0.35 exp=-0.0003 pf=0.99 t=-0.73 cagr=0.005 mdd=-0.359
-  jlaw_multi_edge {'k': 9, 'lb': 10, 'trig': 'both', 'stop': 0.06, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=16414 win=0.32 exp=0.0003 pf=1.01 t=0.45 cagr=0.091 mdd=-0.313
-  jlaw_multi_edge {'k': 9, 'lb': 20, 'trig': 'both', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'} -> n=11789 win=0.31 exp=0.0061 pf=1.19 t=5.25 cagr=0.110 mdd=-0.287
-  jlaw_multi_edge {'k': 9, 'lb': 20, 'trig': 'breakout', 'stop': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=11895 win=0.35 exp=0.0003 pf=1.01 t=0.36 cagr=0.083 mdd=-0.336
-  jlaw_multi_edge {'k': 9, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'EMA21', 'pR': 0, 'reg': '50'} -> n=11784 win=0.33 exp=-0.0008 pf=0.97 t=-1.04 cagr=0.015 mdd=-0.341
-  jlaw_multi_edge {'k': 7, 'lb': 10, 'trig': 'breakout', 'stop': 0.08, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=41424 win=0.34 exp=0.0001 pf=1.01 t=0.33 cagr=0.014 mdd=-0.291
-  jlaw_multi_edge {'k': 7, 'lb': 10, 'trig': 'breakout', 'stop': 0.08, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=43893 win=0.35 exp=0.0010 pf=1.05 t=2.86 cagr=0.057 mdd=-0.361
-  jlaw_multi_edge {'k': 10, 'lb': 20, 'trig': 'both', 'stop': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=4965 win=0.34 exp=0.0005 pf=1.02 t=0.46 cagr=-0.028 mdd=-0.429
-  jlaw_multi_edge {'k': 10, 'lb': 20, 'trig': 'breakout', 'stop': 0.08, 'trail': 'SMA50', 'pR': 3, 'reg': 'none'} -> n=3595 win=0.36 exp=0.0091 pf=1.24 t=4.61 cagr=0.090 mdd=-0.384
-  jlaw_multi_edge {'k': 8, 'lb': 10, 'trig': 'breakout', 'stop': 0.06, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=27784 win=0.33 exp=-0.0004 pf=0.98 t=-0.81 cagr=0.042 mdd=-0.362
-  jlaw_multi_edge {'k': 7, 'lb': 20, 'trig': 'both', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': 'both'} -> n=37662 win=0.29 exp=0.0041 pf=1.16 t=7.76 cagr=0.073 mdd=-0.286
-  jlaw_multi_edge {'k': 8, 'lb': 20, 'trig': 'breakout', 'stop': 0.08, 'trail': 'SMA50', 'pR': 0, 'reg': 'both'} -> n=18582 win=0.34 exp=0.0061 pf=1.19 t=6.91 cagr=0.070 mdd=-0.331
-  jlaw_multi_edge {'k': 7, 'lb': 20, 'trig': 'breakout', 'stop': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=34989 win=0.35 exp=-0.0001 pf=0.99 t=-0.36 cagr=-0.012 mdd=-0.401
-  jlaw_multi_edge {'k': 9, 'lb': 10, 'trig': 'breakout', 'stop': 0.06, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=13498 win=0.34 exp=-0.0000 pf=1.00 t=-0.02 cagr=0.070 mdd=-0.297
-  jlaw_multi_edge {'k': 9, 'lb': 20, 'trig': 'both', 'stop': 0.06, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=15023 win=0.32 exp=-0.0007 pf=0.97 t=-1.19 cagr=-0.013 mdd=-0.524
-  jlaw_multi_edge {'k': 7, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'} -> n=28752 win=0.32 exp=0.0063 pf=1.22 t=9.58 cagr=0.151 mdd=-0.315
-  jlaw_multi_edge {'k': 7, 'lb': 10, 'trig': 'both', 'stop': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': '50'} -> n=61387 win=0.32 exp=-0.0000 pf=1.00 t=-0.01 cagr=0.001 mdd=-0.315
-  jlaw_multi_edge {'k': 8, 'lb': 20, 'trig': 'both', 'stop': 0.06, 'trail': 'EMA21', 'pR': 3, 'reg': '50'} -> n=35181 win=0.32 exp=-0.0002 pf=0.99 t=-0.74 cagr=-0.046 mdd=-0.484
-  jlaw_multi_edge {'k': 7, 'lb': 10, 'trig': 'breakout', 'stop': 0.06, 'trail': 'EMA21', 'pR': 3, 'reg': '50'} -> n=42414 win=0.34 exp=0.0003 pf=1.02 t=1.09 cagr=0.018 mdd=-0.277
-  jlaw_multi_edge {'k': 7, 'lb': 20, 'trig': 'both', 'stop': 0.08, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'} -> n=38577 win=0.30 exp=0.0052 pf=1.20 t=9.68 cagr=0.096 mdd=-0.367
-  jlaw_multi_edge {'k': 10, 'lb': 20, 'trig': 'breakout', 'stop': 0.08, 'trail': 'SMA50', 'pR': 3, 'reg': 'both'} -> n=3512 win=0.35 exp=0.0082 pf=1.22 t=4.17 cagr=0.074 mdd=-0.409
-  jlaw_multi_edge {'k': 9, 'lb': 10, 'trig': 'breakout', 'stop': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=12763 win=0.34 exp=-0.0004 pf=0.99 t=-0.55 cagr=0.061 mdd=-0.327
-  jlaw_multi_edge {'k': 9, 'lb': 20, 'trig': 'breakout', 'stop': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': '50'} -> n=11602 win=0.35 exp=-0.0001 pf=1.00 t=-0.11 cagr=0.080 mdd=-0.335
-  jlaw_multi_edge {'k': 9, 'lb': 10, 'trig': 'both', 'stop': 0.06, 'trail': 'SMA50', 'pR': 3, 'reg': 'none'} -> n=12344 win=0.32 exp=0.0046 pf=1.15 t=5.28 cagr=0.087 mdd=-0.287
-  jlaw_multi_edge {'k': 8, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'} -> n=19918 win=0.32 exp=0.0061 pf=1.20 t=7.41 cagr=0.136 mdd=-0.354
-  jlaw_multi_edge {'k': 9, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'} -> n=10025 win=0.32 exp=0.0058 pf=1.17 t=4.67 cagr=0.091 mdd=-0.369
-  jlaw_multi_edge {'k': 10, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'} -> n=3706 win=0.31 exp=0.0074 pf=1.21 t=3.38 cagr=0.040 mdd=-0.348
-  jlaw_multi_edge {'k': 7, 'lb': 10, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'} -> n=33593 win=0.31 exp=0.0058 pf=1.21 t=9.77 cagr=0.150 mdd=-0.371
-  jlaw_multi_edge {'k': 7, 'lb': 20, 'trig': 'both', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'} -> n=39688 win=0.29 exp=0.0049 pf=1.20 t=9.41 cagr=0.110 mdd=-0.400
-  jlaw_multi_edge {'k': 7, 'lb': 20, 'trig': 'breakout', 'stop': 0.08, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'} -> n=27956 win=0.34 exp=0.0068 pf=1.23 t=9.80 cagr=0.112 mdd=-0.304
-  jlaw_multi_edge {'k': 7, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=37357 win=0.35 exp=0.0006 pf=1.03 t=1.64 cagr=0.043 mdd=-0.362
-  jlaw_multi_edge {'k': 7, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 3, 'reg': 'none'} -> n=28825 win=0.33 exp=0.0049 pf=1.17 t=9.40 cagr=0.113 mdd=-0.284
-  jlaw_multi_edge {'k': 7, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': '50'} -> n=27729 win=0.32 exp=0.0059 pf=1.21 t=9.05 cagr=0.003 mdd=-0.346
-== jlaw_multi_edge BEST {'k': 7, 'lb': 20, 'trig': 'breakout', 'stop': 0.06, 'trail': 'SMA50', 'pR': 0, 'reg': 'none'}
-   IS {'n': 28752, 'win': 0.3233166388425153, 'avg_win': 0.10810606622135077, 'avg_loss': -0.04237757449816145, 'payoff': 2.551020616482922, 'exp': 0.006276290420055914, 'median': -0.02672646551148722, 'pf': 1.218867580737317, 'avgR': 0.1225143890761464, 'hold': 30.28436282693378, 't': 9.583785654354758, 'best': 3.152850896739116, 'worst': -0.5638430876527265}
-   OOS {'n': 33385, 'win': 0.2522090759323049, 'avg_win': 0.16711850848579207, 'avg_loss': -0.050518213511197466, 'payoff': 3.308084290208519, 'exp': 0.004371743032599215, 'median': -0.04686081675093473, 'pf': 1.1157248036673635, 'avgR': 0.08033891343542507, 'hold': 23.62701812191104, 't': 4.113794519078124, 'best': 13.761991955606007, 'worst': -0.8582335243553009}
-   PORT {'cagr': 0.10635114219224207, 'mdd': -0.3608910210840205, 'sharpe': 0.5535550009535092, 'total': 4.004995346069336, 'exposure': 0.9771454054354555} OOS {'cagr': 0.1013830146603425, 'mdd': -0.3345930438919493, 'sharpe': 0.47613851906107374, 'total': 0.954660177230835, 'exposure': 0.9771598029232345}
-  minervini_vcp {'base': 50, 'depth': 0.25, 'tight': 0.12, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 0, 'reg': 'none'} -> n=1544 win=0.37 exp=0.0072 pf=1.20 t=2.41 cagr=0.061 mdd=-0.243
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'ema21', 'pR': 3, 'reg': 'none'} -> n=1524 win=0.35 exp=-0.0018 pf=0.93 t=-0.97 cagr=0.033 mdd=-0.272
-  minervini_vcp {'base': 50, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'ema21', 'pR': 0, 'reg': 'none'} -> n=2747 win=0.35 exp=-0.0016 pf=0.93 t=-1.16 cagr=0.024 mdd=-0.216
-  minervini_vcp {'base': 30, 'depth': 0.25, 'tight': 0.12, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'ema21', 'pR': 0, 'reg': 'both'} -> n=1717 win=0.32 exp=-0.0058 pf=0.78 t=-3.38 cagr=-0.011 mdd=-0.338
-  minervini_vcp {'base': 30, 'depth': 0.25, 'tight': 0.12, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'both'} -> n=1676 win=0.34 exp=-0.0006 pf=0.98 t=-0.28 cagr=0.029 mdd=-0.279
-  minervini_vcp {'base': 30, 'depth': 0.35, 'tight': 0.12, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'ema21', 'pR': 3, 'reg': 'none'} -> n=2014 win=0.34 exp=-0.0040 pf=0.85 t=-2.47 cagr=-0.008 mdd=-0.426
-  minervini_vcp {'base': 50, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'ema21', 'pR': 0, 'reg': 'none'} -> n=1384 win=0.36 exp=-0.0024 pf=0.91 t=-1.19 cagr=0.018 mdd=-0.232
-  minervini_vcp {'base': 30, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 0, 'reg': '50'} -> n=801 win=0.33 exp=-0.0013 pf=0.97 t=-0.34 cagr=-0.028 mdd=-0.370
-  minervini_vcp {'base': 30, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'none'} -> n=1683 win=0.35 exp=0.0019 pf=1.06 t=0.86 cagr=0.020 mdd=-0.293
-  minervini_vcp {'base': 30, 'depth': 0.25, 'tight': 0.12, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'ema21', 'pR': 3, 'reg': 'none'} -> n=1929 win=0.34 exp=-0.0039 pf=0.85 t=-2.48 cagr=-0.013 mdd=-0.434
-  minervini_vcp {'base': 30, 'depth': 0.25, 'tight': 0.12, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'ema21', 'pR': 3, 'reg': 'both'} -> n=947 win=0.32 exp=-0.0058 pf=0.81 t=-2.40 cagr=-0.041 mdd=-0.482
-  minervini_vcp {'base': 50, 'depth': 0.25, 'tight': 0.12, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': '50'} -> n=2630 win=0.38 exp=0.0067 pf=1.22 t=3.55 cagr=0.056 mdd=-0.262
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'none'} -> n=1413 win=0.38 exp=0.0067 pf=1.20 t=2.45 cagr=0.069 mdd=-0.216
-  minervini_vcp {'base': 50, 'depth': 0.25, 'tight': 0.12, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 0, 'reg': '50'} -> n=1364 win=0.37 exp=0.0066 pf=1.19 t=2.15 cagr=0.028 mdd=-0.280
-  minervini_vcp {'base': 30, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'ema21', 'pR': 0, 'reg': 'none'} -> n=1730 win=0.34 exp=-0.0035 pf=0.86 t=-1.94 cagr=-0.001 mdd=-0.348
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.12, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': '50'} -> n=2960 win=0.37 exp=0.0079 pf=1.24 t=4.10 cagr=0.058 mdd=-0.277
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.12, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'ema21', 'pR': 3, 'reg': 'both'} -> n=3151 win=0.35 exp=-0.0019 pf=0.93 t=-1.45 cagr=-0.010 mdd=-0.335
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 0, 'reg': 'both'} -> n=1231 win=0.37 exp=0.0049 pf=1.14 t=1.60 cagr=0.025 mdd=-0.280
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'ema21', 'pR': 0, 'reg': 'both'} -> n=1311 win=0.35 exp=-0.0029 pf=0.89 t=-1.40 cagr=-0.001 mdd=-0.322
-  minervini_vcp {'base': 50, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'none'} -> n=2542 win=0.38 exp=0.0069 pf=1.23 t=3.71 cagr=0.068 mdd=-0.285
-  minervini_vcp {'base': 30, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'sma50', 'pR': 0, 'reg': '50'} -> n=1523 win=0.34 exp=0.0007 pf=1.02 t=0.28 cagr=0.019 mdd=-0.274
-  minervini_vcp {'base': 30, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'ema21', 'pR': 0, 'reg': 'both'} -> n=797 win=0.33 exp=-0.0065 pf=0.78 t=-2.41 cagr=-0.035 mdd=-0.402
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.12, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'both'} -> n=2925 win=0.37 exp=0.0074 pf=1.23 t=3.84 cagr=0.067 mdd=-0.305
-  minervini_vcp {'base': 50, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'ema21', 'pR': 3, 'reg': '50'} -> n=2481 win=0.34 exp=-0.0029 pf=0.88 t=-2.20 cagr=0.018 mdd=-0.213
-  minervini_vcp {'base': 30, 'depth': 0.35, 'tight': 0.12, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'ema21', 'pR': 0, 'reg': '50'} -> n=1818 win=0.33 exp=-0.0054 pf=0.80 t=-3.04 cagr=-0.000 mdd=-0.337
-  minervini_vcp {'base': 30, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': '50'} -> n=1523 win=0.35 exp=0.0004 pf=1.01 t=0.18 cagr=0.016 mdd=-0.270
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'ema21', 'pR': 0, 'reg': 'both'} -> n=2595 win=0.34 exp=-0.0025 pf=0.90 t=-1.68 cagr=0.003 mdd=-0.284
-  minervini_vcp {'base': 30, 'depth': 0.35, 'tight': 0.12, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'both'} -> n=997 win=0.32 exp=-0.0032 pf=0.92 t=-0.99 cagr=-0.001 mdd=-0.397
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.12, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'sma50', 'pR': 0, 'reg': 'both'} -> n=2925 win=0.37 exp=0.0080 pf=1.25 t=3.52 cagr=0.080 mdd=-0.310
-  minervini_vcp {'base': 30, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'ema21', 'pR': 3, 'reg': 'none'} -> n=947 win=0.33 exp=-0.0047 pf=0.83 t=-1.95 cagr=-0.036 mdd=-0.393
-  minervini_vcp {'base': 30, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'ema21', 'pR': 0, 'reg': '50'} -> n=1576 win=0.33 exp=-0.0058 pf=0.77 t=-3.36 cagr=-0.016 mdd=-0.305
-  minervini_vcp {'base': 50, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'both'} -> n=1109 win=0.38 exp=0.0057 pf=1.17 t=1.97 cagr=0.040 mdd=-0.248
-  minervini_vcp {'base': 30, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'none'} -> n=921 win=0.34 exp=-0.0004 pf=0.99 t=-0.11 cagr=0.008 mdd=-0.290
-  minervini_vcp {'base': 50, 'depth': 0.25, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'none'} -> n=1280 win=0.38 exp=0.0074 pf=1.23 t=2.64 cagr=0.066 mdd=-0.219
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.12, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'none'} -> n=1889 win=0.37 exp=0.0090 pf=1.25 t=3.37 cagr=0.080 mdd=-0.255
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 70, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'none'} -> n=2680 win=0.38 exp=0.0065 pf=1.22 t=3.57 cagr=0.055 mdd=-0.295
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 0, 'reg': 'none'} -> n=1413 win=0.37 exp=0.0069 pf=1.20 t=2.27 cagr=0.068 mdd=-0.228
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': '50'} -> n=1252 win=0.38 exp=0.0059 pf=1.17 t=2.09 cagr=0.016 mdd=-0.272
-  minervini_vcp {'base': 50, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'both'} -> n=1231 win=0.37 exp=0.0051 pf=1.15 t=1.83 cagr=0.029 mdd=-0.274
-== minervini_vcp BEST {'base': 50, 'depth': 0.35, 'tight': 0.08, 'vol': 1.4, 'rs': 85, 'stop': 0.08, 'trail': 'sma50', 'pR': 3, 'reg': 'none'}
-   IS {'n': 1413, 'win': 0.3765038924274593, 'avg_win': 0.10750269023081009, 'avg_loss': -0.05423788232937883, 'payoff': 1.9820591367849092, 'exp': 0.006658072802978209, 'median': -0.029002336766193626, 'pf': 1.1968847454819203, 'avgR': 0.08766450560524479, 'hold': 35.83368719037509, 't': 2.448218437019972, 'best': 0.6302829670614859, 'worst': -0.23361449816597363}
-   OOS {'n': 634, 'win': 0.3312302839116719, 'avg_win': 0.12086340408813502, 'avg_loss': -0.06283240911222832, 'payoff': 1.9235837968946001, 'exp': -0.001986792752486518, 'median': -0.04699113226486712, 'pf': 0.9527183899713821, 'avgR': -0.021225580684753304, 'hold': 29.65930599369085, 't': -0.44982544234868627, 'best': 0.8057078291255875, 'worst': -0.27571785471050453}
-   PORT {'cagr': -0.0001984998954372985, 'mdd': -0.5150188688831273, 'sharpe': 0.07268535850030551, 'total': -0.003158271312713623, 'exposure': 0.734363804561627} OOS {'cagr': -0.07749257493827, 'mdd': -0.4983771810374946, 'sharpe': -0.43004030261803344, 'total': -0.42868572473526, 'exposure': 0.6326279352808011}
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.8, 'stop': 0.1, 'trailN': 20, 'act': 0, 'reg': 'none'} -> n=3464 win=0.47 exp=0.0197 pf=1.76 t=10.45 cagr=0.111 mdd=-0.141
-  livermore_pivot {'cons': 40, 'rng': 0.2, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 5, 'reg': 'none'} -> n=10281 win=0.31 exp=0.0194 pf=1.71 t=13.52 cagr=0.140 mdd=-0.222
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.3, 'stop': 0.06, 'trailN': 40, 'act': 0, 'reg': 'none'} -> n=5132 win=0.39 exp=0.0266 pf=1.85 t=12.79 cagr=0.174 mdd=-0.181
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.8, 'stop': 0.06, 'trailN': 40, 'act': 0, 'reg': 'both'} -> n=4844 win=0.37 exp=0.0251 pf=1.76 t=11.04 cagr=0.077 mdd=-0.194
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.8, 'stop': 0.06, 'trailN': 20, 'act': 5, 'reg': 'both'} -> n=5715 win=0.30 exp=0.0083 pf=1.39 t=6.50 cagr=0.066 mdd=-0.189
-  livermore_pivot {'cons': 20, 'rng': 0.2, 'vol': 1.8, 'stop': 0.06, 'trailN': 40, 'act': 5, 'reg': 'none'} -> n=7907 win=0.27 exp=0.0173 pf=1.63 t=10.24 cagr=0.099 mdd=-0.287
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 0, 'reg': 'none'} -> n=4790 win=0.46 exp=0.0345 pf=2.00 t=14.29 cagr=0.152 mdd=-0.152
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.3, 'stop': 0.1, 'trailN': 20, 'act': 0, 'reg': '200'} -> n=8794 win=0.43 exp=0.0143 pf=1.47 t=11.30 cagr=0.066 mdd=-0.264
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.3, 'stop': 0.06, 'trailN': 20, 'act': 5, 'reg': 'none'} -> n=10856 win=0.30 exp=0.0075 pf=1.34 t=8.15 cagr=0.032 mdd=-0.286
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.8, 'stop': 0.06, 'trailN': 40, 'act': 5, 'reg': 'none'} -> n=5956 win=0.29 exp=0.0189 pf=1.76 t=10.52 cagr=0.109 mdd=-0.221
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.8, 'stop': 0.1, 'trailN': 40, 'act': 5, 'reg': 'both'} -> n=5227 win=0.31 exp=0.0211 pf=1.81 t=10.33 cagr=0.100 mdd=-0.171
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.8, 'stop': 0.06, 'trailN': 20, 'act': 5, 'reg': '200'} -> n=3707 win=0.32 exp=0.0098 pf=1.51 t=6.97 cagr=0.059 mdd=-0.214
-  livermore_pivot {'cons': 40, 'rng': 0.2, 'vol': 1.3, 'stop': 0.1, 'trailN': 20, 'act': 5, 'reg': 'none'} -> n=12096 win=0.31 exp=0.0081 pf=1.36 t=8.92 cagr=0.120 mdd=-0.230
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.8, 'stop': 0.1, 'trailN': 20, 'act': 0, 'reg': '200'} -> n=3380 win=0.47 exp=0.0196 pf=1.75 t=10.23 cagr=0.072 mdd=-0.189
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.3, 'stop': 0.06, 'trailN': 40, 'act': 0, 'reg': 'none'} -> n=7998 win=0.36 exp=0.0239 pf=1.71 t=13.80 cagr=0.154 mdd=-0.305
-  livermore_pivot {'cons': 40, 'rng': 0.2, 'vol': 1.8, 'stop': 0.06, 'trailN': 20, 'act': 5, 'reg': '200'} -> n=7271 win=0.30 exp=0.0089 pf=1.40 t=7.61 cagr=0.074 mdd=-0.187
-  livermore_pivot {'cons': 40, 'rng': 0.2, 'vol': 1.8, 'stop': 0.06, 'trailN': 40, 'act': 5, 'reg': 'both'} -> n=6121 win=0.28 exp=0.0174 pf=1.68 t=9.41 cagr=0.060 mdd=-0.229
-  livermore_pivot {'cons': 40, 'rng': 0.2, 'vol': 1.3, 'stop': 0.1, 'trailN': 20, 'act': 0, 'reg': 'both'} -> n=9237 win=0.42 exp=0.0128 pf=1.41 t=10.17 cagr=0.044 mdd=-0.250
-  livermore_pivot {'cons': 40, 'rng': 0.2, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 0, 'reg': 'both'} -> n=7521 win=0.43 exp=0.0310 pf=1.79 t=14.98 cagr=0.088 mdd=-0.210
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.3, 'stop': 0.06, 'trailN': 20, 'act': 5, 'reg': 'none'} -> n=6800 win=0.31 exp=0.0086 pf=1.44 t=8.25 cagr=0.124 mdd=-0.175
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.3, 'stop': 0.06, 'trailN': 20, 'act': 0, 'reg': '200'} -> n=9127 win=0.39 exp=0.0123 pf=1.43 t=10.46 cagr=0.097 mdd=-0.257
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 0, 'reg': 'both'} -> n=6933 win=0.42 exp=0.0285 pf=1.75 t=13.74 cagr=0.060 mdd=-0.257
-  livermore_pivot {'cons': 40, 'rng': 0.2, 'vol': 1.8, 'stop': 0.06, 'trailN': 20, 'act': 5, 'reg': 'both'} -> n=6618 win=0.30 exp=0.0081 pf=1.37 t=6.69 cagr=0.062 mdd=-0.246
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.3, 'stop': 0.06, 'trailN': 40, 'act': 5, 'reg': '200'} -> n=5956 win=0.29 exp=0.0168 pf=1.73 t=10.33 cagr=0.079 mdd=-0.314
-  livermore_pivot {'cons': 20, 'rng': 0.2, 'vol': 1.8, 'stop': 0.06, 'trailN': 40, 'act': 0, 'reg': '200'} -> n=6911 win=0.35 exp=0.0250 pf=1.72 t=12.08 cagr=0.128 mdd=-0.320
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.3, 'stop': 0.06, 'trailN': 20, 'act': 5, 'reg': '200'} -> n=10656 win=0.29 exp=0.0073 pf=1.33 t=7.88 cagr=0.018 mdd=-0.341
-  livermore_pivot {'cons': 40, 'rng': 0.2, 'vol': 1.3, 'stop': 0.06, 'trailN': 40, 'act': 0, 'reg': 'both'} -> n=8299 win=0.36 exp=0.0223 pf=1.65 t=12.84 cagr=0.079 mdd=-0.248
-  livermore_pivot {'cons': 20, 'rng': 0.2, 'vol': 1.8, 'stop': 0.1, 'trailN': 20, 'act': 5, 'reg': 'both'} -> n=7568 win=0.30 exp=0.0085 pf=1.35 t=6.75 cagr=0.049 mdd=-0.255
-  livermore_pivot {'cons': 40, 'rng': 0.2, 'vol': 1.8, 'stop': 0.06, 'trailN': 20, 'act': 0, 'reg': 'both'} -> n=6102 win=0.40 exp=0.0134 pf=1.48 t=9.10 cagr=0.065 mdd=-0.244
-  livermore_pivot {'cons': 20, 'rng': 0.2, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 5, 'reg': 'none'} -> n=11675 win=0.29 exp=0.0181 pf=1.62 t=12.78 cagr=0.097 mdd=-0.253
-  livermore_pivot {'cons': 20, 'rng': 0.2, 'vol': 1.3, 'stop': 0.06, 'trailN': 40, 'act': 0, 'reg': '200'} -> n=9939 win=0.34 exp=0.0225 pf=1.64 t=13.47 cagr=0.068 mdd=-0.260
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.3, 'stop': 0.1, 'trailN': 20, 'act': 5, 'reg': 'both'} -> n=6070 win=0.31 exp=0.0079 pf=1.40 t=7.04 cagr=0.055 mdd=-0.195
-  livermore_pivot {'cons': 20, 'rng': 0.12, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 0, 'reg': 'none'} -> n=7377 win=0.43 exp=0.0317 pf=1.84 t=15.55 cagr=0.165 mdd=-0.238
-  livermore_pivot {'cons': 40, 'rng': 0.2, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 0, 'reg': 'none'} -> n=7984 win=0.44 exp=0.0339 pf=1.87 t=16.69 cagr=0.144 mdd=-0.221
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.8, 'stop': 0.1, 'trailN': 40, 'act': 0, 'reg': 'none'} -> n=3066 win=0.48 exp=0.0384 pf=2.17 t=12.87 cagr=0.093 mdd=-0.166
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.3, 'stop': 0.1, 'trailN': 20, 'act': 0, 'reg': 'none'} -> n=5833 win=0.45 exp=0.0153 pf=1.56 t=10.87 cagr=0.122 mdd=-0.174
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 5, 'reg': 'none'} -> n=5904 win=0.32 exp=0.0209 pf=1.87 t=11.98 cagr=0.155 mdd=-0.163
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 0, 'reg': '200'} -> n=4720 win=0.45 exp=0.0335 pf=1.97 t=13.80 cagr=0.132 mdd=-0.178
-  livermore_pivot {'cons': 40, 'rng': 0.12, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 0, 'reg': 'both'} -> n=4433 win=0.44 exp=0.0308 pf=1.88 t=12.48 cagr=0.088 mdd=-0.186
-== livermore_pivot BEST {'cons': 40, 'rng': 0.12, 'vol': 1.3, 'stop': 0.1, 'trailN': 40, 'act': 0, 'reg': 'none'}
-   IS {'n': 4790, 'win': 0.4569937369519833, 'avg_win': 0.1509904421115875, 'avg_loss': -0.06346153128639821, 'payoff': 2.3792435992471783, 'exp': 0.034541677433474596, 'median': -0.011837148443158417, 'pf': 2.0023699495394363, 'avgR': 0.3925275735403633, 'hold': 86.72797494780794, 't': 14.294476955555776, 'best': 2.9205937879936745, 'worst': -0.25917375580273044}
-   OOS {'n': 2532, 'win': 0.3325434439178515, 'avg_win': 0.1501362974119382, 'avg_loss': -0.07342518046932506, 'payoff': 2.0447521742852355, 'exp': 0.0009187233126748102, 'median': -0.04938344591446214, 'pf': 1.018746349555129, 'avgR': 0.012293072404453261, 'hold': 69.11137440758294, 't': 0.30140212319533316, 'best': 1.7355927965519378, 'worst': -0.24956526175097188}
-   PORT {'cagr': 0.05266206112884464, 'mdd': -0.17127955135847028, 'sharpe': 0.68656297883516, 'total': 1.2654733657836914, 'exposure': 0.5922838830500458} OOS {'cagr': 0.003565863748565601, 'mdd': -0.178326582092717, 'sharpe': 0.08491447169137174, 'total': 0.02501237392425537, 'exposure': 0.5493640208717137}
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 1.5, 'lb': 20, 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=190 win=0.26 exp=0.0000 pf=1.00 t=0.00 cagr=-0.003 mdd=-0.255
-  luk_breakout {'adr': 3.5, 'rs': 85, 'tight': 1.5, 'lb': 20, 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': 'none'} -> n=663 win=0.31 exp=0.0014 pf=1.05 t=0.44 cagr=-0.001 mdd=-0.297
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.05, 'trail': 'EMA21', 'pR': 3, 'reg': '50'} -> n=320 win=0.30 exp=0.0059 pf=1.18 t=1.03 cagr=0.026 mdd=-0.242
-  luk_breakout {'adr': 3.5, 'rs': 95, 'tight': 2.5, 'lb': 20, 'cap': 0.05, 'trail': 'EMA9', 'pR': 0, 'reg': '50'} -> n=728 win=0.27 exp=0.0008 pf=1.03 t=0.23 cagr=0.001 mdd=-0.250
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 1.5, 'lb': 20, 'cap': 0.05, 'trail': 'EMA9', 'pR': 0, 'reg': 'both'} -> n=117 win=0.23 exp=0.0001 pf=1.00 t=0.01 cagr=-0.001 mdd=-0.133
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.05, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=443 win=0.28 exp=0.0029 pf=1.09 t=0.58 cagr=0.013 mdd=-0.231
-  luk_breakout {'adr': 3.5, 'rs': 85, 'tight': 2.5, 'lb': 10, 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=1412 win=0.24 exp=-0.0014 pf=0.96 t=-0.47 cagr=-0.121 mdd=-0.712
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 1.5, 'lb': 20, 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'reg': 'none'} -> n=159 win=0.33 exp=0.0101 pf=1.27 t=0.95 cagr=0.022 mdd=-0.125
-  luk_breakout {'adr': 3.5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=857 win=0.33 exp=0.0011 pf=1.03 t=0.36 cagr=0.003 mdd=-0.300
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 1.5, 'lb': 20, 'cap': 0.05, 'trail': 'EMA9', 'pR': 0, 'reg': 'none'} -> n=193 win=0.26 exp=0.0080 pf=1.25 t=0.91 cagr=0.022 mdd=-0.147
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 2.5, 'lb': 20, 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=414 win=0.22 exp=-0.0011 pf=0.97 t=-0.18 cagr=-0.004 mdd=-0.332
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'none'} -> n=557 win=0.34 exp=0.0019 pf=1.05 t=0.41 cagr=0.010 mdd=-0.238
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 2.5, 'lb': 10, 'cap': 0.05, 'trail': 'EMA9', 'pR': 0, 'reg': '50'} -> n=418 win=0.27 exp=0.0006 pf=1.02 t=0.12 cagr=-0.003 mdd=-0.268
-  luk_breakout {'adr': 3.5, 'rs': 85, 'tight': 1.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'reg': 'both'} -> n=682 win=0.35 exp=0.0044 pf=1.15 t=1.25 cagr=0.032 mdd=-0.270
-  luk_breakout {'adr': 3.5, 'rs': 85, 'tight': 1.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'reg': 'none'} -> n=884 win=0.34 exp=0.0037 pf=1.13 t=1.16 cagr=0.015 mdd=-0.291
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 20, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'none'} -> n=326 win=0.34 exp=0.0056 pf=1.15 t=0.88 cagr=0.026 mdd=-0.175
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=435 win=0.32 exp=0.0046 pf=1.11 t=0.78 cagr=0.012 mdd=-0.266
-  luk_breakout {'adr': 3.5, 'rs': 95, 'tight': 1.5, 'lb': 10, 'cap': 0.05, 'trail': 'EMA9', 'pR': 0, 'reg': 'both'} -> n=412 win=0.31 exp=0.0068 pf=1.24 t=1.43 cagr=0.029 mdd=-0.157
-  luk_breakout {'adr': 3.5, 'rs': 85, 'tight': 2.5, 'lb': 20, 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=1154 win=0.23 exp=-0.0021 pf=0.94 t=-0.62 cagr=-0.118 mdd=-0.702
-  luk_breakout {'adr': 3.5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=835 win=0.29 exp=0.0009 pf=1.02 t=0.22 cagr=-0.032 mdd=-0.391
-  luk_breakout {'adr': 3.5, 'rs': 85, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=1433 win=0.33 exp=-0.0017 pf=0.95 t=-0.75 cagr=-0.073 mdd=-0.566
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 1.5, 'lb': 10, 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': 'none'} -> n=289 win=0.29 exp=0.0050 pf=1.16 t=0.86 cagr=0.015 mdd=-0.180
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 2.5, 'lb': 20, 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=301 win=0.29 exp=0.0007 pf=1.02 t=0.12 cagr=0.001 mdd=-0.268
-  luk_breakout {'adr': 3.5, 'rs': 85, 'tight': 2.5, 'lb': 10, 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=1866 win=0.23 exp=-0.0015 pf=0.95 t=-0.60 cagr=-0.128 mdd=-0.742
-  luk_breakout {'adr': 3.5, 'rs': 85, 'tight': 1.5, 'lb': 20, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': '50'} -> n=518 win=0.35 exp=0.0011 pf=1.04 t=0.30 cagr=0.004 mdd=-0.319
-  luk_breakout {'adr': 3.5, 'rs': 95, 'tight': 2.5, 'lb': 20, 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': '50'} -> n=728 win=0.29 exp=0.0000 pf=1.00 t=0.02 cagr=-0.005 mdd=-0.262
-  luk_breakout {'adr': 3.5, 'rs': 85, 'tight': 1.5, 'lb': 10, 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': '50'} -> n=702 win=0.32 exp=0.0029 pf=1.11 t=1.01 cagr=0.018 mdd=-0.304
-  luk_breakout {'adr': 3.5, 'rs': 85, 'tight': 2.5, 'lb': 20, 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=1494 win=0.27 exp=-0.0016 pf=0.96 t=-0.49 cagr=-0.102 mdd=-0.653
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=303 win=0.34 exp=0.0107 pf=1.27 t=1.48 cagr=0.043 mdd=-0.221
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 1.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=208 win=0.32 exp=0.0053 pf=1.15 t=0.71 cagr=0.011 mdd=-0.190
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': '50'} -> n=413 win=0.34 exp=0.0023 pf=1.06 t=0.44 cagr=0.006 mdd=-0.250
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 1.5, 'lb': 20, 'cap': 0.05, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=191 win=0.28 exp=0.0046 pf=1.13 t=0.59 cagr=0.012 mdd=-0.193
-  luk_breakout {'adr': 3.5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=836 win=0.31 exp=0.0014 pf=1.04 t=0.37 cagr=-0.023 mdd=-0.372
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=398 win=0.32 exp=0.0032 pf=1.08 t=0.52 cagr=0.013 mdd=-0.360
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 1.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=164 win=0.33 exp=0.0124 pf=1.31 t=1.21 cagr=0.025 mdd=-0.189
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 20, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=229 win=0.33 exp=0.0044 pf=1.10 t=0.54 cagr=0.016 mdd=-0.224
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.05, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=309 win=0.30 exp=0.0063 pf=1.20 t=1.07 cagr=0.027 mdd=-0.245
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=306 win=0.36 exp=0.0096 pf=1.27 t=1.51 cagr=0.038 mdd=-0.146
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'reg': 'both'} -> n=306 win=0.34 exp=0.0095 pf=1.26 t=1.35 cagr=0.037 mdd=-0.159
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'none'} -> n=439 win=0.35 exp=0.0077 pf=1.21 t=1.45 cagr=0.043 mdd=-0.186
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': '50'} -> n=317 win=0.35 exp=0.0088 pf=1.24 t=1.42 cagr=0.035 mdd=-0.146
-  luk_breakout {'adr': 5, 'rs': 85, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=401 win=0.34 exp=0.0031 pf=1.08 t=0.56 cagr=0.010 mdd=-0.250
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 1.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=166 win=0.34 exp=0.0108 pf=1.30 t=1.23 cagr=0.020 mdd=-0.128
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 20, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=231 win=0.33 exp=0.0061 pf=1.16 t=0.81 cagr=0.022 mdd=-0.148
-  luk_breakout {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=311 win=0.31 exp=0.0052 pf=1.17 t=0.96 cagr=0.020 mdd=-0.167
-== luk_breakout BEST {'adr': 5, 'rs': 95, 'tight': 2.5, 'lb': 10, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'}
-   IS {'n': 306, 'win': 0.3562091503267974, 'avg_win': 0.12760407333522006, 'avg_loss': -0.055694483263467064, 'payoff': 2.2911438594659206, 'exp': 0.009598139838679657, 'median': -0.03678287912213679, 'pf': 1.2676887344253065, 'avgR': 0.14627631549603773, 'hold': 8.261437908496733, 't': 1.5084140845774885, 'best': 0.5431175145781736, 'worst': -0.13344445977485692}
-   OOS {'n': 733, 'win': 0.27012278308321963, 'avg_win': 0.1836762247289114, 'avg_loss': -0.06255977055262098, 'payoff': 2.9360118028952105, 'exp': 0.003954181788093099, 'median': -0.052339934418497436, 'pf': 1.0865987606976666, 'avgR': 0.053643811614241296, 'hold': 6.395634379263302, 't': 0.6562853614286742, 'best': 2.1041891617828425, 'worst': -0.21788776783087577}
-   PORT {'cagr': 0.02718130888556569, 'mdd': -0.3993974717386226, 'sharpe': 0.23340912920943074, 'total': 0.53316330909729, 'exposure': 0.21095818463878968} OOS {'cagr': 0.013580091792320115, 'mdd': -0.3993978194913548, 'sharpe': 0.19243432193601728, 'total': 0.09813988208770752, 'exposure': 0.30289434073394145}
-  luk_pullback {'adr': 5, 'rs': 80, 'ma': 'EMA21', 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'reg': 'none'} -> n=2328 win=0.31 exp=-0.0002 pf=0.99 t=-0.12 cagr=-0.042 mdd=-0.688
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=2623 win=0.28 exp=0.0027 pf=1.08 t=1.09 cagr=0.070 mdd=-0.618
-  luk_pullback {'adr': 5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=3132 win=0.21 exp=0.0024 pf=1.07 t=0.90 cagr=0.030 mdd=-0.608
-  luk_pullback {'adr': 3.5, 'rs': 80, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=4108 win=0.23 exp=-0.0001 pf=1.00 t=-0.08 cagr=0.034 mdd=-0.567
-  luk_pullback {'adr': 3.5, 'rs': 80, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=4631 win=0.31 exp=-0.0008 pf=0.96 t=-0.80 cagr=-0.053 mdd=-0.655
-  luk_pullback {'adr': 3.5, 'rs': 90, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=4710 win=0.28 exp=0.0020 pf=1.08 t=1.64 cagr=-0.004 mdd=-0.766
-  luk_pullback {'adr': 5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=2884 win=0.23 exp=0.0028 pf=1.08 t=0.95 cagr=0.036 mdd=-0.665
-  luk_pullback {'adr': 3.5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'reg': '50'} -> n=7830 win=0.28 exp=-0.0008 pf=0.96 t=-0.83 cagr=-0.069 mdd=-0.728
-  luk_pullback {'adr': 3.5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': 'none'} -> n=10166 win=0.30 exp=-0.0003 pf=0.99 t=-0.38 cagr=-0.160 mdd=-0.874
-  luk_pullback {'adr': 3.5, 'rs': 80, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=5681 win=0.28 exp=0.0005 pf=1.02 t=0.43 cagr=-0.002 mdd=-0.784
-  luk_pullback {'adr': 3.5, 'rs': 80, 'ma': 'EMA21', 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=4043 win=0.26 exp=-0.0000 pf=1.00 t=-0.03 cagr=0.021 mdd=-0.586
-  luk_pullback {'adr': 5, 'rs': 80, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': '50'} -> n=1660 win=0.31 exp=-0.0010 pf=0.96 t=-0.55 cagr=-0.039 mdd=-0.625
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'none'} -> n=3270 win=0.30 exp=0.0009 pf=1.03 t=0.50 cagr=-0.041 mdd=-0.816
-  luk_pullback {'adr': 5, 'rs': 80, 'ma': 'EMA21', 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'reg': '50'} -> n=1634 win=0.31 exp=-0.0001 pf=1.00 t=-0.03 cagr=-0.010 mdd=-0.519
-  luk_pullback {'adr': 3.5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=8067 win=0.23 exp=0.0008 pf=1.03 t=0.60 cagr=-0.011 mdd=-0.559
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': '50'} -> n=1487 win=0.31 exp=-0.0004 pf=0.98 t=-0.18 cagr=-0.024 mdd=-0.517
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=1328 win=0.27 exp=0.0016 pf=1.06 t=0.59 cagr=0.018 mdd=-0.479
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'reg': 'both'} -> n=2378 win=0.28 exp=0.0010 pf=1.03 t=0.42 cagr=-0.019 mdd=-0.708
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=1927 win=0.23 exp=0.0033 pf=1.09 t=0.90 cagr=0.059 mdd=-0.551
-  luk_pullback {'adr': 5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': 'none'} -> n=3816 win=0.28 exp=-0.0003 pf=0.99 t=-0.18 cagr=-0.118 mdd=-0.833
-  luk_pullback {'adr': 3.5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA9', 'pR': 0, 'reg': '50'} -> n=7999 win=0.27 exp=-0.0009 pf=0.96 t=-0.96 cagr=-0.118 mdd=-0.786
-  luk_pullback {'adr': 3.5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=6045 win=0.24 exp=-0.0005 pf=0.98 t=-0.30 cagr=-0.071 mdd=-0.732
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=1445 win=0.31 exp=-0.0001 pf=1.00 t=-0.05 cagr=-0.018 mdd=-0.518
-  luk_pullback {'adr': 5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA21', 'pR': 3, 'reg': '50'} -> n=2478 win=0.26 exp=0.0005 pf=1.02 t=0.24 cagr=0.015 mdd=-0.601
-  luk_pullback {'adr': 3.5, 'rs': 90, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': '50'} -> n=3440 win=0.23 exp=0.0021 pf=1.08 t=1.12 cagr=0.022 mdd=-0.478
-  luk_pullback {'adr': 3.5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': '50'} -> n=8025 win=0.29 exp=-0.0010 pf=0.95 t=-1.27 cagr=-0.111 mdd=-0.756
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=2095 win=0.20 exp=0.0025 pf=1.08 t=0.75 cagr=0.017 mdd=-0.587
-  luk_pullback {'adr': 3.5, 'rs': 90, 'ma': 'EMA21', 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=3770 win=0.32 exp=0.0005 pf=1.03 t=0.45 cagr=-0.004 mdd=-0.518
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA9', 'pR': 0, 'reg': 'both'} -> n=1441 win=0.29 exp=0.0004 pf=1.02 t=0.17 cagr=-0.011 mdd=-0.548
-  luk_pullback {'adr': 3.5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=6340 win=0.28 exp=0.0020 pf=1.07 t=1.56 cagr=-0.007 mdd=-0.626
-  luk_pullback {'adr': 3.5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': '50'} -> n=5306 win=0.23 exp=0.0012 pf=1.04 t=0.75 cagr=-0.104 mdd=-0.782
-  luk_pullback {'adr': 5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'reg': 'both'} -> n=2672 win=0.30 exp=0.0001 pf=1.00 t=0.05 cagr=-0.021 mdd=-0.664
-  luk_pullback {'adr': 5, 'rs': 80, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=2920 win=0.28 exp=0.0019 pf=1.05 t=0.82 cagr=0.013 mdd=-0.709
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA21', 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=1836 win=0.28 exp=0.0035 pf=1.11 t=1.25 cagr=0.051 mdd=-0.629
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA21', 'pR': 3, 'reg': 'none'} -> n=2878 win=0.27 exp=0.0019 pf=1.06 t=0.92 cagr=0.059 mdd=-0.495
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA9', 'pR': 3, 'reg': 'none'} -> n=3446 win=0.28 exp=0.0001 pf=1.01 t=0.10 cagr=-0.088 mdd=-0.803
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=2828 win=0.21 exp=0.0032 pf=1.10 t=1.12 cagr=0.083 mdd=-0.520
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': '50'} -> n=2177 win=0.20 exp=0.0022 pf=1.07 t=0.70 cagr=0.025 mdd=-0.600
-  luk_pullback {'adr': 3.5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=6652 win=0.23 exp=0.0020 pf=1.07 t=1.35 cagr=-0.030 mdd=-0.637
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA21', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=1897 win=0.22 exp=0.0020 pf=1.07 t=0.72 cagr=-0.001 mdd=-0.658
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'} -> n=2590 win=0.24 exp=0.0039 pf=1.11 t=1.23 cagr=0.085 mdd=-0.585
-  luk_pullback {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA9', 'pR': 0, 'reg': 'none'} -> n=3425 win=0.25 exp=0.0005 pf=1.02 t=0.27 cagr=-0.093 mdd=-0.833
-== luk_pullback BEST {'adr': 5, 'rs': 90, 'ma': 'EMA9', 'cap': 0.05, 'trail': 'EMA21', 'pR': 0, 'reg': 'none'}
-   IS {'n': 2828, 'win': 0.20685997171145687, 'avg_win': 0.16986977829740302, 'avg_loss': -0.040278573314320276, 'payoff': 4.2173732662226415, 'exp': 0.0031927087552900938, 'median': -0.03733525347304667, 'pf': 1.0999390819171846, 'avgR': 0.13206483070500608, 'hold': 8.108557284299858, 't': 1.1226994477176835, 'best': 2.6896766892073516, 'worst': -0.5423163476317979}
-   OOS {'n': 12252, 'win': 0.16364675155076722, 'avg_win': 0.2400650184051037, 'avg_loss': -0.043430380548676505, 'payoff': 5.527582659241042, 'exp': 0.002962720569698399, 'median': -0.04430557636608429, 'pf': 1.0815656515837113, 'avgR': -1.7114943554598534, 'hold': 6.401158994449886, 't': 1.3125517877824542, 'best': 14.637833816275661, 'worst': -0.8757299740627995}
-   PORT {'cagr': -0.10810089862147698, 'mdd': -0.9576515477945606, 'sharpe': -0.1304989884816944, 'total': -0.8384465277194977, 'exposure': 0.8028847873040591} OOS {'cagr': -0.3085311007925894, 'mdd': -0.9373782862148324, 'sharpe': -0.5861075658645848, 'total': -0.9227408692240715, 'exposure': 0.9207047329763267}
-  luk_ep {'gap': 0.1, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA21', 'pR': 0, 'above200': False, 'reg': 'none'} -> n=880 win=0.30 exp=-0.0067 pf=0.85 t=-1.52 cagr=-0.036 mdd=-0.440
-  luk_ep {'gap': 0.1, 'vol': 4, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'above200': True, 'reg': 'none'} -> n=572 win=0.33 exp=-0.0031 pf=0.92 t=-0.81 cagr=-0.014 mdd=-0.262
-  luk_ep {'gap': 0.1, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'above200': False, 'reg': 'none'} -> n=885 win=0.34 exp=-0.0046 pf=0.86 t=-1.62 cagr=-0.064 mdd=-0.505
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA9', 'pR': 3, 'above200': False, 'reg': 'both'} -> n=1588 win=0.39 exp=-0.0027 pf=0.92 t=-1.17 cagr=-0.008 mdd=-0.367
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA9', 'pR': 0, 'above200': True, 'reg': 'both'} -> n=1319 win=0.39 exp=0.0009 pf=1.03 t=0.32 cagr=0.029 mdd=-0.299
-  luk_ep {'gap': 0.06, 'vol': 4, 'cap': 0.12, 'trail': 'EMA9', 'pR': 3, 'above200': True, 'reg': 'none'} -> n=1112 win=0.42 exp=-0.0001 pf=1.00 t=-0.05 cagr=0.001 mdd=-0.249
-  luk_ep {'gap': 0.1, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'above200': False, 'reg': 'none'} -> n=885 win=0.31 exp=-0.0052 pf=0.86 t=-1.57 cagr=-0.056 mdd=-0.466
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'above200': False, 'reg': '50'} -> n=1671 win=0.32 exp=-0.0009 pf=0.97 t=-0.33 cagr=-0.055 mdd=-0.527
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'above200': True, 'reg': 'none'} -> n=1684 win=0.38 exp=0.0021 pf=1.08 t=0.98 cagr=-0.002 mdd=-0.393
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA9', 'pR': 3, 'above200': True, 'reg': 'none'} -> n=1679 win=0.40 exp=0.0016 pf=1.06 t=0.72 cagr=0.027 mdd=-0.338
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA21', 'pR': 3, 'above200': True, 'reg': 'both'} -> n=1311 win=0.37 exp=0.0045 pf=1.13 t=1.42 cagr=0.067 mdd=-0.293
-  luk_ep {'gap': 0.1, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA9', 'pR': 0, 'above200': True, 'reg': '50'} -> n=561 win=0.36 exp=-0.0027 pf=0.93 t=-0.58 cagr=-0.008 mdd=-0.315
-  luk_ep {'gap': 0.1, 'vol': 4, 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'above200': True, 'reg': 'none'} -> n=572 win=0.30 exp=-0.0052 pf=0.86 t=-1.25 cagr=-0.025 mdd=-0.351
-  luk_ep {'gap': 0.1, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA21', 'pR': 0, 'above200': False, 'reg': '50'} -> n=683 win=0.29 exp=-0.0075 pf=0.83 t=-1.56 cagr=-0.031 mdd=-0.412
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'above200': False, 'reg': 'none'} -> n=2151 win=0.38 exp=0.0000 pf=1.00 t=0.00 cagr=-0.041 mdd=-0.426
-  luk_ep {'gap': 0.1, 'vol': 4, 'cap': 0.12, 'trail': 'EMA9', 'pR': 0, 'above200': True, 'reg': '50'} -> n=466 win=0.37 exp=-0.0036 pf=0.90 t=-0.79 cagr=-0.012 mdd=-0.278
-  luk_ep {'gap': 0.1, 'vol': 4, 'cap': 0.12, 'trail': 'EMA9', 'pR': 3, 'above200': True, 'reg': 'both'} -> n=451 win=0.38 exp=-0.0025 pf=0.93 t=-0.56 cagr=-0.006 mdd=-0.269
-  luk_ep {'gap': 0.1, 'vol': 4, 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'above200': False, 'reg': 'both'} -> n=532 win=0.28 exp=-0.0070 pf=0.82 t=-1.60 cagr=-0.057 mdd=-0.459
-  luk_ep {'gap': 0.1, 'vol': 4, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'above200': False, 'reg': 'both'} -> n=532 win=0.30 exp=-0.0059 pf=0.85 t=-1.47 cagr=-0.054 mdd=-0.462
-  luk_ep {'gap': 0.1, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'above200': True, 'reg': 'none'} -> n=693 win=0.34 exp=-0.0043 pf=0.87 t=-1.29 cagr=-0.040 mdd=-0.391
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'above200': False, 'reg': '50'} -> n=1675 win=0.37 exp=-0.0018 pf=0.94 t=-0.85 cagr=-0.034 mdd=-0.406
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'above200': False, 'reg': 'both'} -> n=1589 win=0.34 exp=-0.0004 pf=0.99 t=-0.18 cagr=-0.040 mdd=-0.483
-  luk_ep {'gap': 0.1, 'vol': 4, 'cap': 0.12, 'trail': 'EMA9', 'pR': 0, 'above200': True, 'reg': 'both'} -> n=451 win=0.37 exp=-0.0030 pf=0.92 t=-0.64 cagr=-0.007 mdd=-0.275
-  luk_ep {'gap': 0.1, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'above200': True, 'reg': '50'} -> n=564 win=0.36 exp=-0.0030 pf=0.91 t=-0.87 cagr=-0.030 mdd=-0.344
-  luk_ep {'gap': 0.06, 'vol': 4, 'cap': 0.12, 'trail': 'EMA9', 'pR': 3, 'above200': False, 'reg': '50'} -> n=1051 win=0.40 exp=-0.0042 pf=0.87 t=-1.56 cagr=-0.029 mdd=-0.362
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA9', 'pR': 0, 'above200': True, 'reg': '50'} -> n=1371 win=0.39 exp=0.0017 pf=1.06 t=0.68 cagr=0.011 mdd=-0.313
-  luk_ep {'gap': 0.1, 'vol': 4, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'above200': False, 'reg': 'both'} -> n=532 win=0.34 exp=-0.0058 pf=0.83 t=-1.61 cagr=-0.044 mdd=-0.412
-  luk_ep {'gap': 0.06, 'vol': 4, 'cap': 0.12, 'trail': 'EMA21', 'pR': 0, 'above200': True, 'reg': 'both'} -> n=873 win=0.36 exp=0.0014 pf=1.04 t=0.33 cagr=-0.009 mdd=-0.337
-  luk_ep {'gap': 0.1, 'vol': 4, 'cap': 0.12, 'trail': 'EMA9', 'pR': 0, 'above200': False, 'reg': 'both'} -> n=529 win=0.35 exp=-0.0079 pf=0.79 t=-1.87 cagr=-0.036 mdd=-0.360
-  luk_ep {'gap': 0.06, 'vol': 4, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'above200': True, 'reg': 'none'} -> n=1114 win=0.37 exp=0.0027 pf=1.08 t=0.95 cagr=-0.007 mdd=-0.378
-  luk_ep {'gap': 0.06, 'vol': 4, 'cap': 0.08, 'trail': 'EMA9', 'pR': 3, 'above200': False, 'reg': '50'} -> n=1055 win=0.39 exp=-0.0024 pf=0.92 t=-0.98 cagr=-0.045 mdd=-0.483
-  luk_ep {'gap': 0.1, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA21', 'pR': 0, 'above200': True, 'reg': 'both'} -> n=545 win=0.30 exp=-0.0034 pf=0.91 t=-0.76 cagr=-0.037 mdd=-0.445
-  luk_ep {'gap': 0.1, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA21', 'pR': 3, 'above200': True, 'reg': 'both'} -> n=541 win=0.34 exp=-0.0005 pf=0.99 t=-0.10 cagr=0.004 mdd=-0.250
-  luk_ep {'gap': 0.06, 'vol': 4, 'cap': 0.12, 'trail': 'EMA21', 'pR': 3, 'above200': True, 'reg': 'both'} -> n=873 win=0.38 exp=0.0019 pf=1.05 t=0.51 cagr=0.010 mdd=-0.294
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.08, 'trail': 'EMA21', 'pR': 3, 'above200': True, 'reg': 'both'} -> n=1318 win=0.36 exp=0.0041 pf=1.13 t=1.49 cagr=0.020 mdd=-0.359
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA9', 'pR': 3, 'above200': True, 'reg': 'both'} -> n=1319 win=0.40 exp=0.0009 pf=1.03 t=0.36 cagr=0.040 mdd=-0.285
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA21', 'pR': 0, 'above200': True, 'reg': 'both'} -> n=1311 win=0.35 exp=0.0044 pf=1.12 t=1.23 cagr=0.045 mdd=-0.366
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA21', 'pR': 3, 'above200': False, 'reg': 'both'} -> n=1581 win=0.35 exp=-0.0007 pf=0.98 t=-0.27 cagr=0.015 mdd=-0.359
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA21', 'pR': 3, 'above200': True, 'reg': 'none'} -> n=1668 win=0.37 exp=0.0047 pf=1.14 t=1.74 cagr=0.026 mdd=-0.384
-  luk_ep {'gap': 0.06, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA21', 'pR': 3, 'above200': True, 'reg': '50'} -> n=1359 win=0.37 exp=0.0042 pf=1.12 t=1.37 cagr=0.058 mdd=-0.269
-== luk_ep BEST {'gap': 0.06, 'vol': 2.5, 'cap': 0.12, 'trail': 'EMA21', 'pR': 3, 'above200': True, 'reg': 'both'}
-   IS {'n': 1311, 'win': 0.3714721586575134, 'avg_win': 0.10321540762941364, 'avg_loss': -0.05389382356643488, 'payoff': 1.9151620872135762, 'exp': 0.004467881690909309, 'median': -0.023098742405321993, 'pf': 1.1318979811565675, 'avgR': 0.10521227315020637, 'hold': 18.74370709382151, 't': 1.4194757611390696, 'best': 1.1039736916581573, 'worst': -0.6553461503192516}
-   OOS {'n': 3136, 'win': 0.29177295918367346, 'avg_win': 0.16734559403190102, 'avg_loss': -0.07640671508598972, 'payoff': 2.1901948518996894, 'exp': -0.0052863825468092195, 'median': -0.048340952553700245, 'pf': 0.9023090002198181, 'avgR': -0.09337356382727707, 'hold': 12.99298469387755, 't': -1.6930849034230895, 'best': 3.426990996665807, 'worst': -0.5095356854717337}
-   PORT {'cagr': -0.032059370619983096, 'mdd': -0.7752465146315853, 'sharpe': -0.04120492184174188, 'total': -0.40485113859176636, 'exposure': 0.645053252620493} OOS {'cagr': -0.21051600498597445, 'mdd': -0.8567292396291201, 'sharpe': -0.774135576644258, 'total': -0.8061274439096451, 'exposure': 0.6575186420350357}
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 4.5, 'trail': True, 'rs': 0, 'reg': 'none'} -> n=40005 win=0.36 exp=0.0002 pf=1.01 t=0.67 cagr=-0.008 mdd=-0.488
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 3.0, 'trail': True, 'rs': 0, 'reg': 'none'} -> n=44304 win=0.38 exp=-0.0001 pf=1.00 t=-0.27 cagr=-0.026 mdd=-0.534
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 0, 'trail': True, 'rs': 0, 'reg': 'both'} -> n=32033 win=0.31 exp=-0.0009 pf=0.96 t=-2.14 cagr=0.011 mdd=-0.433
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 0, 'reg': 'none'} -> n=34428 win=0.35 exp=0.0008 pf=1.03 t=1.88 cagr=0.020 mdd=-0.517
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 3.0, 'trail': True, 'rs': 0, 'reg': '50'} -> n=39964 win=0.38 exp=-0.0007 pf=0.97 t=-2.44 cagr=-0.041 mdd=-0.534
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 4.5, 'trail': True, 'rs': 70, 'reg': 'both'} -> n=21735 win=0.31 exp=-0.0016 pf=0.94 t=-3.48 cagr=-0.069 mdd=-0.577
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 3.0, 'trail': False, 'rs': 0, 'reg': 'none'} -> n=42720 win=0.36 exp=0.0011 pf=1.04 t=3.59 cagr=-0.097 mdd=-0.708
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 4.5, 'trail': False, 'rs': 70, 'reg': '50'} -> n=20573 win=0.28 exp=0.0020 pf=1.06 t=3.38 cagr=-0.043 mdd=-0.493
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 4.5, 'trail': True, 'rs': 70, 'reg': 'none'} -> n=25412 win=0.32 exp=-0.0004 pf=0.98 t=-0.88 cagr=-0.019 mdd=-0.590
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 0, 'trail': False, 'rs': 0, 'reg': 'none'} -> n=25035 win=0.20 exp=0.0123 pf=1.38 t=13.67 cagr=-0.005 mdd=-0.518
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 4.5, 'trail': True, 'rs': 70, 'reg': '50'} -> n=21682 win=0.35 exp=-0.0007 pf=0.98 t=-1.33 cagr=0.013 mdd=-0.356
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 4.5, 'trail': True, 'rs': 0, 'reg': 'both'} -> n=35724 win=0.35 exp=-0.0007 pf=0.97 t=-2.04 cagr=0.019 mdd=-0.312
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 3.0, 'trail': True, 'rs': 70, 'reg': 'both'} -> n=23284 win=0.37 exp=-0.0012 pf=0.96 t=-2.80 cagr=-0.055 mdd=-0.542
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 0, 'trail': True, 'rs': 70, 'reg': '50'} -> n=19481 win=0.31 exp=-0.0009 pf=0.96 t=-1.47 cagr=-0.004 mdd=-0.482
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 0, 'trail': True, 'rs': 70, 'reg': 'none'} -> n=22031 win=0.32 exp=0.0002 pf=1.01 t=0.32 cagr=-0.060 mdd=-0.685
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 3.0, 'trail': True, 'rs': 70, 'reg': '50'} -> n=24340 win=0.34 exp=-0.0015 pf=0.94 t=-3.85 cagr=-0.128 mdd=-0.795
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 4.5, 'trail': False, 'rs': 0, 'reg': '50'} -> n=33951 win=0.29 exp=0.0022 pf=1.08 t=5.25 cagr=-0.034 mdd=-0.442
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 4.5, 'trail': True, 'rs': 70, 'reg': 'none'} -> n=24717 win=0.35 exp=0.0001 pf=1.00 t=0.11 cagr=0.000 mdd=-0.485
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 3.0, 'trail': False, 'rs': 0, 'reg': 'both'} -> n=36731 win=0.43 exp=0.0011 pf=1.04 t=3.13 cagr=-0.013 mdd=-0.503
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 3.0, 'trail': False, 'rs': 0, 'reg': '50'} -> n=38667 win=0.36 exp=0.0006 pf=1.03 t=1.99 cagr=-0.106 mdd=-0.746
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 0, 'trail': False, 'rs': 70, 'reg': '50'} -> n=14494 win=0.19 exp=0.0117 pf=1.32 t=9.05 cagr=0.026 mdd=-0.393
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 3.0, 'trail': False, 'rs': 70, 'reg': 'none'} -> n=25667 win=0.43 exp=0.0018 pf=1.05 t=3.57 cagr=-0.036 mdd=-0.557
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 4.5, 'trail': True, 'rs': 70, 'reg': '50'} -> n=22270 win=0.32 exp=-0.0012 pf=0.95 t=-2.61 cagr=-0.062 mdd=-0.548
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 4.5, 'trail': False, 'rs': 70, 'reg': 'both'} -> n=20145 win=0.28 exp=0.0012 pf=1.04 t=2.05 cagr=-0.049 mdd=-0.538
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 0, 'trail': True, 'rs': 0, 'reg': 'none'} -> n=35634 win=0.32 exp=0.0003 pf=1.01 t=0.76 cagr=-0.025 mdd=-0.605
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 0, 'trail': True, 'rs': 0, 'reg': '50'} -> n=32522 win=0.31 exp=-0.0006 pf=0.97 t=-1.50 cagr=0.016 mdd=-0.480
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 0, 'reg': 'both'} -> n=30983 win=0.34 exp=-0.0003 pf=0.99 t=-0.75 cagr=0.004 mdd=-0.410
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 4.5, 'trail': True, 'rs': 0, 'reg': 'both'} -> n=36652 win=0.32 exp=-0.0012 pf=0.95 t=-3.74 cagr=-0.033 mdd=-0.429
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 0, 'trail': False, 'rs': 70, 'reg': 'both'} -> n=14270 win=0.19 exp=0.0101 pf=1.28 t=7.81 cagr=0.020 mdd=-0.484
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 3.0, 'trail': True, 'rs': 0, 'reg': 'both'} -> n=39342 win=0.38 exp=-0.0009 pf=0.96 t=-3.24 cagr=-0.051 mdd=-0.520
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 70, 'reg': 'both'} -> n=18372 win=0.34 exp=-0.0007 pf=0.98 t=-1.01 cagr=-0.000 mdd=-0.386
-  meta_breakout {'vol': 1.2, 'sl': 1.5, 'tp': 3.0, 'trail': True, 'rs': 70, 'reg': 'both'} -> n=23738 win=0.34 exp=-0.0018 pf=0.93 t=-4.61 cagr=-0.143 mdd=-0.824
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 0, 'trail': False, 'rs': 70, 'reg': '50'} -> n=13070 win=0.25 exp=0.0164 pf=1.38 t=10.73 cagr=0.070 mdd=-0.347
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 3.0, 'trail': False, 'rs': 70, 'reg': '50'} -> n=22535 win=0.42 exp=0.0013 pf=1.04 t=2.42 cagr=0.016 mdd=-0.452
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 4.5, 'trail': False, 'rs': 70, 'reg': '50'} -> n=19461 win=0.35 exp=0.0034 pf=1.09 t=4.99 cagr=-0.004 mdd=-0.381
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 70, 'reg': '50'} -> n=18812 win=0.34 exp=-0.0002 pf=0.99 t=-0.33 cagr=0.022 mdd=-0.395
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 0, 'trail': False, 'rs': 0, 'reg': '50'} -> n=21145 win=0.26 exp=0.0156 pf=1.41 t=14.61 cagr=0.066 mdd=-0.336
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 0, 'trail': False, 'rs': 70, 'reg': 'none'} -> n=14226 win=0.25 exp=0.0175 pf=1.40 t=11.71 cagr=0.019 mdd=-0.465
-  meta_breakout {'vol': 1.2, 'sl': 2.0, 'tp': 0, 'trail': False, 'rs': 70, 'reg': 'both'} -> n=12857 win=0.24 exp=0.0145 pf=1.33 t=9.53 cagr=0.032 mdd=-0.367
-== meta_breakout BEST {'vol': 1.2, 'sl': 2.0, 'tp': 0, 'trail': False, 'rs': 70, 'reg': '50'}
-   IS {'n': 13070, 'win': 0.25126243305279267, 'avg_win': 0.23794347397807028, 'avg_loss': -0.05797094048618894, 'payoff': 4.104530166019269, 'exp': 0.016381235267493337, 'median': -0.04244446234483029, 'pf': 1.3774041554473002, 'avgR': 0.343798836223108, 'hold': 46.10780413159908, 't': 10.725064643582545, 'best': 3.3894552053710933, 'worst': -0.7308165425670351}
-   OOS {'n': 16051, 'win': 0.1968101675908043, 'avg_win': 0.4371707527668901, 'avg_loss': -0.0858206271002504, 'payoff': 5.094005573464454, 'exp': 0.017109394019947526, 'median': -0.06056914944077102, 'pf': 1.248213124928189, 'avgR': 0.2114200251063031, 'hold': 41.81022989221855, 't': 5.599511099221693, 'best': 27.194533604946912, 'worst': -0.9048864575513489}
-   PORT {'cagr': 0.135129686828378, 'mdd': -0.2356357129598241, 'sharpe': 0.9191052420008425, 'total': 6.535477161407471, 'exposure': 0.8948480796105325} OOS {'cagr': 0.1676872932161284, 'mdd': -0.2710567467114907, 'sharpe': 0.9734011144124209, 'total': 1.9327611923217773, 'exposure': 0.8881245982218798}
-  meta_pullback {'sl': 1.5, 'tp': 4.5, 'trail': False, 'rs': 0, 'vol': True, 'reg': 'none'} -> n=28836 win=0.30 exp=0.0043 pf=1.15 t=9.17 cagr=0.026 mdd=-0.457
-  meta_pullback {'sl': 2.0, 'tp': 3.0, 'trail': True, 'rs': 0, 'vol': True, 'reg': '50'} -> n=27272 win=0.36 exp=-0.0002 pf=0.99 t=-0.50 cagr=0.003 mdd=-0.279
-  meta_pullback {'sl': 2.0, 'tp': 4.5, 'trail': False, 'rs': 70, 'vol': False, 'reg': '50'} -> n=20609 win=0.36 exp=0.0050 pf=1.13 t=7.24 cagr=0.035 mdd=-0.369
-  meta_pullback {'sl': 1.5, 'tp': 0, 'trail': True, 'rs': 0, 'vol': False, 'reg': 'none'} -> n=55304 win=0.27 exp=0.0044 pf=1.21 t=10.93 cagr=0.019 mdd=-0.465
-  meta_pullback {'sl': 1.5, 'tp': 0, 'trail': True, 'rs': 0, 'vol': False, 'reg': 'both'} -> n=48516 win=0.26 exp=0.0025 pf=1.12 t=5.98 cagr=0.043 mdd=-0.390
-  meta_pullback {'sl': 1.5, 'tp': 4.5, 'trail': True, 'rs': 70, 'vol': True, 'reg': 'none'} -> n=15513 win=0.30 exp=0.0026 pf=1.10 t=4.27 cagr=0.033 mdd=-0.413
-  meta_pullback {'sl': 1.5, 'tp': 4.5, 'trail': False, 'rs': 0, 'vol': False, 'reg': '50'} -> n=48118 win=0.30 exp=0.0030 pf=1.11 t=8.52 cagr=-0.009 mdd=-0.561
-  meta_pullback {'sl': 2.0, 'tp': 3.0, 'trail': False, 'rs': 0, 'vol': True, 'reg': '50'} -> n=24660 win=0.44 exp=0.0018 pf=1.06 t=4.07 cagr=-0.027 mdd=-0.444
-  meta_pullback {'sl': 1.5, 'tp': 0, 'trail': False, 'rs': 70, 'vol': False, 'reg': '50'} -> n=16155 win=0.19 exp=0.0102 pf=1.27 t=8.06 cagr=-0.013 mdd=-0.534
-  meta_pullback {'sl': 1.5, 'tp': 4.5, 'trail': True, 'rs': 0, 'vol': True, 'reg': 'both'} -> n=26566 win=0.28 exp=0.0001 pf=1.00 t=0.15 cagr=-0.033 mdd=-0.493
-  meta_pullback {'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 0, 'vol': True, 'reg': '50'} -> n=23000 win=0.29 exp=0.0034 pf=1.14 t=5.05 cagr=0.123 mdd=-0.245
-  meta_pullback {'sl': 1.5, 'tp': 0, 'trail': False, 'rs': 0, 'vol': True, 'reg': 'none'} -> n=21948 win=0.21 exp=0.0132 pf=1.42 t=14.00 cagr=-0.011 mdd=-0.510
-  meta_pullback {'sl': 1.5, 'tp': 3.0, 'trail': True, 'rs': 0, 'vol': True, 'reg': '50'} -> n=28265 win=0.33 exp=-0.0004 pf=0.98 t=-1.31 cagr=-0.007 mdd=-0.349
-  meta_pullback {'sl': 2.0, 'tp': 4.5, 'trail': False, 'rs': 0, 'vol': False, 'reg': 'none'} -> n=45940 win=0.37 exp=0.0060 pf=1.18 t=14.44 cagr=0.054 mdd=-0.399
-  meta_pullback {'sl': 2.0, 'tp': 3.0, 'trail': True, 'rs': 70, 'vol': True, 'reg': '50'} -> n=11714 win=0.37 exp=-0.0001 pf=1.00 t=-0.11 cagr=-0.011 mdd=-0.322
-  meta_pullback {'sl': 2.0, 'tp': 3.0, 'trail': True, 'rs': 70, 'vol': False, 'reg': 'none'} -> n=35687 win=0.38 exp=0.0028 pf=1.11 t=7.79 cagr=0.020 mdd=-0.401
-  meta_pullback {'sl': 2.0, 'tp': 3.0, 'trail': True, 'rs': 0, 'vol': False, 'reg': 'both'} -> n=62532 win=0.35 exp=0.0003 pf=1.01 t=1.44 cagr=-0.029 mdd=-0.497
-  meta_pullback {'sl': 1.5, 'tp': 0, 'trail': False, 'rs': 0, 'vol': False, 'reg': '50'} -> n=31694 win=0.21 exp=0.0114 pf=1.35 t=14.50 cagr=-0.006 mdd=-0.542
-  meta_pullback {'sl': 1.5, 'tp': 0, 'trail': True, 'rs': 70, 'vol': False, 'reg': 'none'} -> n=26542 win=0.28 exp=0.0059 pf=1.23 t=8.22 cagr=-0.027 mdd=-0.491
-  meta_pullback {'sl': 2.0, 'tp': 0, 'trail': False, 'rs': 70, 'vol': True, 'reg': '50'} -> n=8309 win=0.24 exp=0.0123 pf=1.27 t=6.44 cagr=0.095 mdd=-0.353
-  meta_pullback {'sl': 1.5, 'tp': 3.0, 'trail': False, 'rs': 0, 'vol': False, 'reg': '50'} -> n=57138 win=0.37 exp=0.0015 pf=1.06 t=5.69 cagr=0.040 mdd=-0.546
-  meta_pullback {'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 70, 'vol': True, 'reg': 'both'} -> n=9770 win=0.29 exp=0.0038 pf=1.12 t=3.00 cagr=0.097 mdd=-0.267
-  meta_pullback {'sl': 2.0, 'tp': 4.5, 'trail': True, 'rs': 0, 'vol': True, 'reg': '50'} -> n=25868 win=0.31 exp=0.0005 pf=1.02 t=1.31 cagr=-0.011 mdd=-0.315
-  meta_pullback {'sl': 1.5, 'tp': 4.5, 'trail': False, 'rs': 70, 'vol': True, 'reg': '50'} -> n=10996 win=0.29 exp=0.0024 pf=1.07 t=2.80 cagr=0.050 mdd=-0.290
-  meta_pullback {'sl': 2.0, 'tp': 4.5, 'trail': False, 'rs': 0, 'vol': True, 'reg': '50'} -> n=22402 win=0.36 exp=0.0034 pf=1.10 t=6.06 cagr=-0.036 mdd=-0.519
-  meta_pullback {'sl': 2.0, 'tp': 0, 'trail': False, 'rs': 0, 'vol': False, 'reg': 'both'} -> n=26616 win=0.26 exp=0.0144 pf=1.37 t=15.26 cagr=0.005 mdd=-0.449
-  meta_pullback {'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 0, 'vol': True, 'reg': 'none'} -> n=27161 win=0.30 exp=0.0055 pf=1.23 t=8.73 cagr=0.026 mdd=-0.430
-  meta_pullback {'sl': 1.5, 'tp': 3.0, 'trail': False, 'rs': 0, 'vol': False, 'reg': 'none'} -> n=65289 win=0.38 exp=0.0028 pf=1.11 t=10.96 cagr=0.045 mdd=-0.543
-  meta_pullback {'sl': 2.0, 'tp': 0, 'trail': False, 'rs': 70, 'vol': False, 'reg': 'none'} -> n=15736 win=0.26 exp=0.0179 pf=1.39 t=12.51 cagr=-0.030 mdd=-0.494
-  meta_pullback {'sl': 2.0, 'tp': 3.0, 'trail': True, 'rs': 70, 'vol': False, 'reg': '50'} -> n=27840 win=0.37 exp=0.0010 pf=1.04 t=2.48 cagr=-0.022 mdd=-0.549
-  meta_pullback {'sl': 1.5, 'tp': 4.5, 'trail': False, 'rs': 70, 'vol': True, 'reg': 'none'} -> n=14380 win=0.30 exp=0.0047 pf=1.15 t=6.22 cagr=0.036 mdd=-0.461
-  meta_pullback {'sl': 2.0, 'tp': 3.0, 'trail': True, 'rs': 70, 'vol': False, 'reg': 'both'} -> n=27204 win=0.36 exp=0.0006 pf=1.02 t=1.45 cagr=-0.016 mdd=-0.513
-  meta_pullback {'sl': 1.5, 'tp': 0, 'trail': True, 'rs': 0, 'vol': True, 'reg': '50'} -> n=23988 win=0.26 exp=0.0028 pf=1.12 t=4.43 cagr=0.113 mdd=-0.295
-  meta_pullback {'sl': 2.0, 'tp': 0, 'trail': False, 'rs': 0, 'vol': True, 'reg': '50'} -> n=17469 win=0.26 exp=0.0134 pf=1.36 t=11.94 cagr=0.108 mdd=-0.274
-  meta_pullback {'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 70, 'vol': True, 'reg': '50'} -> n=9959 win=0.29 exp=0.0042 pf=1.14 t=3.38 cagr=0.107 mdd=-0.255
-  meta_pullback {'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 0, 'vol': False, 'reg': '50'} -> n=46625 win=0.28 exp=0.0033 pf=1.15 t=7.44 cagr=0.086 mdd=-0.412
-  meta_pullback {'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 0, 'vol': True, 'reg': 'both'} -> n=22748 win=0.28 exp=0.0032 pf=1.13 t=4.72 cagr=0.084 mdd=-0.298
-== meta_pullback BEST {'sl': 2.0, 'tp': 0, 'trail': True, 'rs': 0, 'vol': True, 'reg': '50'}
-   IS {'n': 23000, 'win': 0.2863913043478261, 'avg_win': 0.09658576097419232, 'avg_loss': -0.03403539358194692, 'payoff': 2.8378035571013176, 'exp': 0.0033733692468047856, 'median': -0.019996160599259738, 'pf': 1.1388906373378649, 'avgR': 0.08758057001413397, 'hold': 22.830739130434782, 't': 5.052590463137063, 'best': 3.4218805380764445, 'worst': -0.8039844861931956}
-   OOS {'n': 23179, 'win': 0.2684757754864317, 'avg_win': 0.1438749509326502, 'avg_loss': -0.04914836112048905, 'payoff': 2.9273600920269827, 'exp': 0.0026737222699370023, 'median': -0.027691625242713347, 'pf': 1.0743667051594663, 'avgR': 0.02367017124673885, 'hold': 20.67781181241641, 't': 2.350046875717643, 'best': 10.329611484103733, 'worst': -0.9048864575513489}
-   PORT {'cagr': 0.030151853623082703, 'mdd': -0.7010824894910945, 'sharpe': 0.2477183575056643, 'total': 0.6053593158721924, 'exposure': 0.8165009188439339} OOS {'cagr': -0.07921313068538849, 'mdd': -0.7010824217046137, 'sharpe': -0.18238497499600292, 'total': -0.4360402822494507, 'exposure': 0.7767274102813421}
+  master_combo {'trig': 'meta', 'k': 7, 'rs': 85, 'stop': 'low10', 'sl': 2.5, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=9564 win=0.35 exp=-0.0001 pf=1.00 t=-0.10 cagr=0.079 mdd=-0.280
+  master_combo {'trig': 'any', 'k': 6, 'rs': 85, 'stop': 'low10', 'sl': 2.5, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=12387 win=0.35 exp=-0.0004 pf=0.99 t=-0.44 cagr=0.036 mdd=-0.327
+  master_combo {'trig': 'any', 'k': 7, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 3, 'reg': '50'} -> n=13017 win=0.31 exp=0.0190 pf=1.49 t=12.27 cagr=0.098 mdd=-0.272
+  master_combo {'trig': 'meta', 'k': 9, 'rs': 70, 'stop': 'atr', 'sl': 2.5, 'trail': 'SMA50', 'pR': 0, 'reg': '50'} -> n=7619 win=0.35 exp=0.0096 pf=1.26 t=5.77 cagr=0.095 mdd=-0.304
+  master_combo {'trig': 'any', 'k': 8, 'rs': 85, 'stop': 'atr', 'sl': 2.5, 'trail': 'EMA21', 'pR': 3, 'reg': '50'} -> n=11409 win=0.35 exp=0.0007 pf=1.02 t=0.83 cagr=0.052 mdd=-0.303
+  master_combo {'trig': 'any', 'k': 9, 'rs': 70, 'stop': 'low10', 'sl': 2.5, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=10576 win=0.35 exp=-0.0002 pf=0.99 t=-0.22 cagr=0.073 mdd=-0.278
+  master_combo {'trig': 'meta', 'k': 9, 'rs': 70, 'stop': 'atr', 'sl': 2.5, 'trail': 'EMA21', 'pR': 0, 'reg': '50'} -> n=9148 win=0.35 exp=0.0009 pf=1.03 t=0.83 cagr=0.116 mdd=-0.270
+  master_combo {'trig': 'any', 'k': 8, 'rs': 70, 'stop': 'low10', 'sl': 2.0, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=17683 win=0.35 exp=-0.0002 pf=0.99 t=-0.34 cagr=0.013 mdd=-0.347
+  master_combo {'trig': 'meta', 'k': 9, 'rs': 70, 'stop': 'low10', 'sl': 2.5, 'trail': 'SMA50', 'pR': 0, 'reg': '50'} -> n=7550 win=0.36 exp=0.0094 pf=1.26 t=5.90 cagr=0.076 mdd=-0.311
+  master_combo {'trig': 'meta', 'k': 8, 'rs': 85, 'stop': 'atr', 'sl': 2.0, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=9119 win=0.34 exp=-0.0001 pf=1.00 t=-0.09 cagr=0.056 mdd=-0.309
+  master_combo {'trig': 'meta', 'k': 8, 'rs': 70, 'stop': 'atr', 'sl': 2.5, 'trail': 'SMA50', 'pR': 3, 'reg': 'both'} -> n=11699 win=0.34 exp=0.0063 pf=1.18 t=5.68 cagr=0.040 mdd=-0.266
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'SMA50', 'pR': 3, 'reg': '50'} -> n=18455 win=0.33 exp=0.0058 pf=1.18 t=6.95 cagr=0.058 mdd=-0.287
+  master_combo {'trig': 'meta', 'k': 7, 'rs': 70, 'stop': 'atr', 'sl': 2.5, 'trail': 'EMA21', 'pR': 0, 'reg': '50'} -> n=17304 win=0.35 exp=0.0006 pf=1.02 t=0.88 cagr=0.090 mdd=-0.206
+  master_combo {'trig': 'meta', 'k': 8, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'SMA50', 'pR': 0, 'reg': 'both'} -> n=12178 win=0.30 exp=0.0056 pf=1.17 t=4.80 cagr=0.092 mdd=-0.332
+  master_combo {'trig': 'any', 'k': 7, 'rs': 70, 'stop': 'low10', 'sl': 2.5, 'trail': 'SMA50', 'pR': 0, 'reg': '50'} -> n=16354 win=0.35 exp=0.0083 pf=1.24 t=7.99 cagr=0.051 mdd=-0.364
+  master_combo {'trig': 'meta', 'k': 9, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=9139 win=0.34 exp=-0.0000 pf=1.00 t=-0.03 cagr=0.050 mdd=-0.351
+  master_combo {'trig': 'meta', 'k': 7, 'rs': 85, 'stop': 'low10', 'sl': 2.5, 'trail': 'none', 'pR': 3, 'reg': 'both'} -> n=6004 win=0.32 exp=0.0236 pf=1.44 t=8.46 cagr=0.081 mdd=-0.259
+  master_combo {'trig': 'meta', 'k': 9, 'rs': 85, 'stop': 'atr', 'sl': 2.0, 'trail': 'EMA21', 'pR': 0, 'reg': '50'} -> n=7500 win=0.34 exp=0.0005 pf=1.02 t=0.41 cagr=0.084 mdd=-0.318
+  master_combo {'trig': 'meta', 'k': 7, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'EMA21', 'pR': 3, 'reg': 'both'} -> n=17173 win=0.34 exp=-0.0003 pf=0.99 t=-0.52 cagr=0.047 mdd=-0.298
+  master_combo {'trig': 'meta', 'k': 8, 'rs': 85, 'stop': 'atr', 'sl': 2.0, 'trail': 'EMA21', 'pR': 3, 'reg': '50'} -> n=9353 win=0.34 exp=0.0003 pf=1.01 t=0.33 cagr=0.072 mdd=-0.261
+  master_combo {'trig': 'any', 'k': 6, 'rs': 85, 'stop': 'atr', 'sl': 2.0, 'trail': 'EMA21', 'pR': 3, 'reg': '50'} -> n=12890 win=0.34 exp=0.0000 pf=1.00 t=0.03 cagr=0.051 mdd=-0.312
+  master_combo {'trig': 'meta', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.5, 'trail': 'none', 'pR': 3, 'reg': 'both'} -> n=10536 win=0.32 exp=0.0222 pf=1.47 t=11.69 cagr=0.058 mdd=-0.275
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 3, 'reg': '50'} -> n=13740 win=0.31 exp=0.0189 pf=1.47 t=12.41 cagr=0.132 mdd=-0.243
+  master_combo {'trig': 'any', 'k': 6, 'rs': 85, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': 'both'} -> n=7865 win=0.19 exp=0.0230 pf=1.44 t=7.37 cagr=0.054 mdd=-0.393
+  master_combo {'trig': 'any', 'k': 8, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'SMA50', 'pR': 0, 'reg': 'both'} -> n=14415 win=0.30 exp=0.0051 pf=1.16 t=4.75 cagr=0.011 mdd=-0.475
+  master_combo {'trig': 'meta', 'k': 8, 'rs': 70, 'stop': 'low10', 'sl': 2.0, 'trail': 'SMA50', 'pR': 0, 'reg': 'both'} -> n=11612 win=0.34 exp=0.0067 pf=1.19 t=5.48 cagr=0.038 mdd=-0.328
+  master_combo {'trig': 'any', 'k': 8, 'rs': 85, 'stop': 'atr', 'sl': 2.0, 'trail': 'SMA50', 'pR': 0, 'reg': 'both'} -> n=9138 win=0.30 exp=0.0061 pf=1.16 t=3.99 cagr=-0.004 mdd=-0.457
+  master_combo {'trig': 'any', 'k': 9, 'rs': 70, 'stop': 'low10', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': 'both'} -> n=6571 win=0.27 exp=0.0324 pf=1.59 t=10.13 cagr=0.036 mdd=-0.418
+  master_combo {'trig': 'any', 'k': 9, 'rs': 85, 'stop': 'atr', 'sl': 2.0, 'trail': 'EMA21', 'pR': 0, 'reg': 'both'} -> n=8939 win=0.33 exp=-0.0006 pf=0.98 t=-0.54 cagr=0.064 mdd=-0.394
+  master_combo {'trig': 'meta', 'k': 6, 'rs': 85, 'stop': 'low10', 'sl': 2.5, 'trail': 'SMA50', 'pR': 0, 'reg': 'both'} -> n=7870 win=0.34 exp=0.0076 pf=1.19 t=4.46 cagr=0.053 mdd=-0.268
+  master_combo {'trig': 'any', 'k': 7, 'rs': 70, 'stop': 'low10', 'sl': 2.0, 'trail': 'EMA21', 'pR': 0, 'reg': '50'} -> n=21821 win=0.35 exp=0.0008 pf=1.03 t=1.26 cagr=0.049 mdd=-0.242
+  master_combo {'trig': 'any', 'k': 7, 'rs': 85, 'stop': 'low10', 'sl': 2.0, 'trail': 'none', 'pR': 3, 'reg': '50'} -> n=7099 win=0.33 exp=0.0273 pf=1.52 t=10.52 cagr=0.151 mdd=-0.310
+  master_combo {'trig': 'meta', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 3, 'reg': '50'} -> n=11759 win=0.31 exp=0.0176 pf=1.44 t=10.86 cagr=0.129 mdd=-0.260
+  master_combo {'trig': 'any', 'k': 8, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 3, 'reg': '50'} -> n=11297 win=0.30 exp=0.0172 pf=1.44 t=10.46 cagr=0.070 mdd=-0.247
+  master_combo {'trig': 'any', 'k': 9, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 3, 'reg': '50'} -> n=7582 win=0.29 exp=0.0157 pf=1.39 t=7.62 cagr=0.069 mdd=-0.263
+  master_combo {'trig': 'any', 'k': 6, 'rs': 85, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 3, 'reg': '50'} -> n=8105 win=0.29 exp=0.0177 pf=1.38 t=7.77 cagr=0.083 mdd=-0.298
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'low10', 'sl': 2.0, 'trail': 'none', 'pR': 3, 'reg': '50'} -> n=11964 win=0.35 exp=0.0283 pf=1.58 t=15.56 cagr=0.077 mdd=-0.297
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.5, 'trail': 'none', 'pR': 3, 'reg': '50'} -> n=12327 win=0.33 exp=0.0255 pf=1.55 t=14.29 cagr=0.113 mdd=-0.324
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'EMA21', 'pR': 3, 'reg': '50'} -> n=23682 win=0.35 exp=0.0002 pf=1.01 t=0.45 cagr=0.054 mdd=-0.275
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': '50'} -> n=13390 win=0.22 exp=0.0270 pf=1.60 t=13.08 cagr=0.189 mdd=-0.270
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': 'both'} -> n=13423 win=0.21 exp=0.0239 pf=1.53 t=11.69 cagr=0.140 mdd=-0.334
+  master_combo {'trig': 'meta', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': '50'} -> n=11479 win=0.21 exp=0.0257 pf=1.57 t=11.69 cagr=0.159 mdd=-0.256
+  master_combo {'trig': 'any', 'k': 7, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': '50'} -> n=12672 win=0.21 exp=0.0271 pf=1.61 t=12.86 cagr=0.115 mdd=-0.270
+  master_combo {'trig': 'any', 'k': 8, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': '50'} -> n=11041 win=0.21 exp=0.0247 pf=1.56 t=11.01 cagr=0.089 mdd=-0.291
+  master_combo {'trig': 'any', 'k': 9, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': '50'} -> n=7443 win=0.19 exp=0.0237 pf=1.52 t=8.34 cagr=0.137 mdd=-0.286
+  master_combo {'trig': 'any', 'k': 6, 'rs': 85, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': '50'} -> n=7932 win=0.20 exp=0.0257 pf=1.49 t=8.27 cagr=0.159 mdd=-0.263
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'low10', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': '50'} -> n=11792 win=0.29 exp=0.0346 pf=1.65 t=14.77 cagr=0.076 mdd=-0.275
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.5, 'trail': 'none', 'pR': 0, 'reg': '50'} -> n=12107 win=0.26 exp=0.0335 pf=1.65 t=14.38 cagr=0.117 mdd=-0.286
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'SMA50', 'pR': 0, 'reg': '50'} -> n=18432 win=0.32 exp=0.0069 pf=1.21 t=7.04 cagr=0.065 mdd=-0.304
+  master_combo {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'EMA21', 'pR': 0, 'reg': '50'} -> n=23676 win=0.34 exp=0.0003 pf=1.01 t=0.53 cagr=0.049 mdd=-0.293
+== master_combo BEST {'trig': 'any', 'k': 6, 'rs': 70, 'stop': 'atr', 'sl': 2.0, 'trail': 'none', 'pR': 0, 'reg': '50'}
+   IS {'n': 13390, 'win': 0.2173263629574309, 'avg_win': 0.3323027410976468, 'avg_loss': -0.05772465420747132, 'payoff': 5.7566865607076565, 'exp': 0.027038581067950176, 'median': -0.04424006539165121, 'pf': 1.5984692644713054, 'avgR': 0.5765341355809914, 'hold': 63.257729648991784, 't': 13.082160234614387, 'best': 9.116377889220894, 'worst': -0.6067631529414421}
+   OOS {'n': 17696, 'win': 0.1525768535262206, 'avg_win': 0.6321612718113552, 'avg_loss': -0.07939824344779886, 'payoff': 7.9619050039435155, 'exp': 0.02916926848708562, 'median': -0.06340129359918334, 'pf': 1.43352517408959, 'avgR': 0.35038727818575455, 'hold': 51.74423598553346, 't': 8.585572482068347, 'best': 22.802468175541957, 'worst': -0.9048864575513489}
+   PORT {'cagr': 0.17569206000141047, 'mdd': -0.37323749908034054, 'sharpe': 0.745543605786515, 'total': 12.18494987487793, 'exposure': 0.9272084127881814} OOS {'cagr': 0.14498712087585708, 'mdd': -0.3692403506923072, 'sharpe': 0.5806643467402319, 'total': 1.5591912269592285, 'exposure': 0.918159437907306}
