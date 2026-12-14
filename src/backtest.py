@@ -6,7 +6,10 @@ from numba import njit
 
 @njit(cache=True)
 def _simulate(O, H, L, C, TR, has_trail, sig_t, sig_j, stop_px, cost, max_stop, tp_R, partial_R, partial_frac,
-              time_days, time_gain, max_hold, last_t):
+              time_days, time_gain, max_hold, last_t, EXT, RSI, MA5, turn_mode, turn_thr, turn_frac):
+    """turn_mode: 0 none | 1 過熱（離 50 日線 >= turn_thr）後收市跌穿前日低 | 2 RSI >= turn_thr 後收市跌穿 5 日線
+                  | 3 賺 >= turn_thr 後出現入場以來最大單日升幅（高潮日）. 訊號喺收市，下一個交易日開市執行，
+       賣 turn_frac（1 = 全走；0.5 = 賣一半，其餘跟原本止蝕／追蹤線，止蝕升到成本）。"""
     T = O.shape[0]
     n = sig_t.shape[0]
     out_et = np.full(n, -1, np.int64)
@@ -16,6 +19,8 @@ def _simulate(O, H, L, C, TR, has_trail, sig_t, sig_j, stop_px, cost, max_stop, 
     out_open = np.zeros(n, np.int8)
     out_stop = np.zeros(n, np.float64)
     out_risk = np.zeros(n, np.float64)
+    out_why = np.zeros(n, np.int8)      # 0 未平倉 1 止蝕 2 止賺 3 跌穿追蹤線 4 時間 5 持有上限 6 拐點
+    out_turn = np.full(n, -1, np.int64)  # 拐點訊號日（全走或者賣一半）
     busy_until = np.full(O.shape[1], -1, np.int64)
     for k in range(n):
         t0 = sig_t[k]
@@ -38,6 +43,8 @@ def _simulate(O, H, L, C, TR, has_trail, sig_t, sig_j, stop_px, cost, max_stop, 
         rem = 1.0
         realized = 0.0
         took_partial = False
+        took_turn = False
+        why = 0
         xt = -1
         xp = 0.0
         still_open = False
@@ -68,12 +75,14 @@ def _simulate(O, H, L, C, TR, has_trail, sig_t, sig_j, stop_px, cost, max_stop, 
                 px = st if (d == e or o > st) else o
                 xt = d
                 xp = px
+                why = 1
                 break
             # full target
             if tp_R > 0 and h >= ep + tp_R * risk:
                 tgt = ep + tp_R * risk
                 xt = d
                 xp = tgt if o < tgt else o
+                why = 2
                 break
             # partial profit
             if partial_R > 0 and (not took_partial) and h >= ep + partial_R * risk:
@@ -89,10 +98,60 @@ def _simulate(O, H, L, C, TR, has_trail, sig_t, sig_j, stop_px, cost, max_stop, 
             exit_next = False
             if has_trail and TR[d, j] > 0 and c < TR[d, j]:
                 exit_next = True
+                why = 3
             if time_days > 0 and held == time_days and c < ep * (1.0 + time_gain):
                 exit_next = True
+                why = 4
             if held >= max_hold:
                 exit_next = True
+                why = 5
+            # 拐點出場（turning-point exit）
+            if turn_mode > 0 and (not took_turn) and (not exit_next) and d > e:
+                fire = False
+                if turn_mode == 1:
+                    mx = -1e9
+                    for q in range(max(e, d - 15), d + 1):
+                        v = EXT[q, j]
+                        if v > mx:
+                            mx = v
+                    if mx >= turn_thr and L[d - 1, j] > 0 and c < L[d - 1, j]:
+                        fire = True
+                elif turn_mode == 2:
+                    mx = -1e9
+                    for q in range(max(e, d - 10), d + 1):
+                        v = RSI[q, j]
+                        if v > mx:
+                            mx = v
+                    if mx >= turn_thr and MA5[d, j] > 0 and c < MA5[d, j]:
+                        fire = True
+                elif turn_mode == 3:
+                    pc = C[d - 1, j]
+                    if c >= ep * (1.0 + turn_thr) and pc > 0:
+                        g = c / pc - 1.0
+                        if g > 0:
+                            best = -1e9
+                            for q in range(e + 1, d):
+                                a = C[q - 1, j]
+                                b = C[q, j]
+                                if a > 0 and b > 0 and b / a - 1.0 > best:
+                                    best = b / a - 1.0
+                            if g >= best:
+                                fire = True
+                if fire:
+                    out_turn[k] = d
+                    if turn_frac >= 0.999:
+                        exit_next = True
+                        why = 6
+                    elif d + 1 <= last_t:
+                        nx = O[d + 1, j]
+                        px = nx if nx > 0 else c
+                        realized += turn_frac * rem * (px / ep - 1.0)
+                        rem -= turn_frac * rem
+                        took_turn = True
+                    else:
+                        took_turn = True  # 最後一日收市出訊號：下一個交易日開市先賣一半（由 scan 顯示）
+                        if st < ep:
+                            st = ep  # 賣一半之後止蝕升到成本
             if exit_next:
                 if d + 1 > last_t:
                     xt = d
@@ -114,8 +173,9 @@ def _simulate(O, H, L, C, TR, has_trail, sig_t, sig_j, stop_px, cost, max_stop, 
         out_open[k] = 1 if still_open else 0
         out_stop[k] = st
         out_risk[k] = risk / ep
+        out_why[k] = 0 if still_open else why
         busy_until[j] = xt
-    return out_et, out_xt, out_ret, out_r, out_open, out_stop, out_risk
+    return out_et, out_xt, out_ret, out_r, out_open, out_stop, out_risk, out_why, out_turn
 
 
 def run(F, strat, cost, start=None, end=None):
@@ -146,17 +206,61 @@ def run(F, strat, cost, start=None, end=None):
     if "_arr" not in F:
         F["_arr"] = {k: np.ascontiguousarray(F[k].values, dtype=np.float64) for k in "OHLC"}
     A = F["_arr"]
-    et, xt, ret, r, op, st, rk = _simulate(A["O"], A["H"], A["L"], A["C"], TR, has_trail, sig_t, sig_j, stop_px,
-                                       cost, ex["max_stop"], ex["tp_R"], ex["partial_R"], ex["partial_frac"],
-                                       ex["time_days"], ex["time_gain"], ex["max_hold"], last_t)
+    tm = int(ex.get("turn_mode", 0))
+    if tm and "EXT" not in A:
+        A["EXT"] = np.ascontiguousarray((F["C"] / F["SMA50"] - 1).values, dtype=np.float64)
+        A["RSI"] = np.ascontiguousarray(F["RSI14"].values, dtype=np.float64)
+        A["MA5"] = np.ascontiguousarray(F["C"].rolling(5, min_periods=5).mean().values, dtype=np.float64)
+    Z = np.zeros((1, 1))
+    et, xt, ret, r, op, st, rk, why, tturn = _simulate(
+        A["O"], A["H"], A["L"], A["C"], TR, has_trail, sig_t, sig_j, stop_px,
+        cost, ex["max_stop"], ex["tp_R"], ex["partial_R"], ex["partial_frac"],
+        ex["time_days"], ex["time_gain"], ex["max_hold"], last_t,
+        A["EXT"] if tm else Z, A["RSI"] if tm else Z, A["MA5"] if tm else Z,
+        tm, float(ex.get("turn_thr", 0.0)), float(ex.get("turn_frac", 1.0)))
     m = et >= 0
     cols = C.columns.values
     df = pd.DataFrame({
         "ticker": cols[sig_j[m]], "j": sig_j[m], "sig_date": dates[sig_t[m]], "entry_date": dates[et[m]],
         "exit_date": dates[xt[m]], "et": et[m], "xt": xt[m], "ret": ret[m], "R": r[m], "open": op[m].astype(bool),
         "stop": st[m], "risk": rk[m], "score": score[m], "hold": (xt[m] - et[m] + 1),
+        "why": why[m], "turn_t": tturn[m],
     })
     return df
+
+
+WHY = {0: "未平倉", 1: "止蝕", 2: "止賺", 3: "跌穿追蹤線", 4: "時間止蝕", 5: "持有上限", 6: "拐點出場"}
+
+
+def exit_quality(tr, F, fwd=20):
+    """拐點準確度：賣出價離前後 20 日最高價幾遠（中位數）、賣出價喺頂部 8% 以內嘅比例、賣出後 20 日走勢（中位數）。"""
+    if tr is None or len(tr) == 0:
+        return {}
+    A = F["_arr"]
+    H, C, O = A["H"], A["C"], A["O"]
+    T = H.shape[0]
+    gaps, post = [], []
+    tt = tr["turn_t"].values if "turn_t" in tr else np.full(len(tr), -1)
+    for et, xt, j, op, tu in zip(tr["et"].values, tr["xt"].values, tr["j"].values, tr["open"].values, tt):
+        if tu >= 0 and tu + 1 < T:
+            xt, op = tu + 1, False   # 有拐點訊號：量度拐點賣出嗰日（賣一半都計）
+        if op or xt + fwd >= T:
+            continue
+        xp = O[xt, j]
+        if not (xp > 0):
+            continue
+        hi = np.nanmax(H[max(et, xt - fwd):xt + fwd + 1, j])
+        if hi > 0:
+            gaps.append(1 - xp / hi)
+        cf = C[xt + fwd, j]
+        if cf > 0:
+            post.append(cf / xp - 1)
+    if not gaps:
+        return {}
+    g = np.array(gaps)
+    return dict(topgap=float(np.median(g)), near=float((g <= 0.08).mean()),
+                post20=float(np.median(post)) if post else None,
+                turn_share=float((tt >= 0).mean()) if len(tt) else 0.0)
 
 
 def stats(tr):

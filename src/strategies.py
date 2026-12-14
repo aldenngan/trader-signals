@@ -226,6 +226,29 @@ COMBO_GRID = dict(trig=["meta", "any"], k=[6, 7, 8, 9], rs=[70, 85], stop=["atr"
                   trail=["none", "SMA50", "EMA21"], pR=[0, 3], reg=["50", "both"])
 
 
+# ---------------------------------------------------------------- 拐點出場（每套策略都可以揀）
+TURN = {
+    "none": (0, 0.0),        # 唔用拐點出場，只跟原本止蝕／追蹤線
+    "ext25": (1, 0.25),      # 離 50 日線 +25% 過熱後，收市跌穿前日低
+    "ext40": (1, 0.40),      # 離 50 日線 +40% 過熱後，收市跌穿前日低
+    "rsi75": (2, 75.0),      # RSI(14) 去過 75 之後，收市跌穿 5 日線
+    "climax30": (3, 0.30),   # 賺咗 30% 之後，出現入場以來最大單日升幅（高潮日）
+}
+TURN_NAMES = {"none": "唔用", "ext25": "離50日線+25%後跌穿前日低", "ext40": "離50日線+40%後跌穿前日低",
+              "rsi75": "RSI>75後跌穿5日線", "climax30": "賺30%後高潮日"}
+TURN_GRID = dict(xt=list(TURN), xf=[1.0, 0.5])
+
+
+def with_turn(fn):
+    def g(F, p):
+        out = fn(F, p)
+        m, thr = TURN[p.get("xt", "none")]
+        out["exit"] = dict(out["exit"], turn_mode=m, turn_thr=thr, turn_frac=float(p.get("xf", 1.0)))
+        return out
+    g.__name__ = fn.__name__
+    return g
+
+
 STRATEGIES = {
     "master_combo": dict(fn=master_combo, grid=COMBO_GRID, name="⭐ 大師綜合（多重優勢突破）", trader="綜合"),
     "jlaw_multi_edge": dict(fn=jlaw_multi_edge, grid=JLAW_ME_GRID, name="J Law 多重優勢", trader="J Law"),
@@ -239,6 +262,11 @@ STRATEGIES = {
     "meta_breakout": dict(fn=meta_breakout, grid=META_BO_GRID, name="J Law M.E.T.A. 突破", trader="J Law"),
     "meta_pullback": dict(fn=meta_pullback, grid=META_PB_GRID, name="J Law M.E.T.A. 回調", trader="J Law"),
 }
+
+
+for _spec in STRATEGIES.values():
+    _spec["fn"] = with_turn(_spec["fn"])
+    _spec["grid"] = dict(_spec["grid"], **TURN_GRID)
 
 
 def grid(g):

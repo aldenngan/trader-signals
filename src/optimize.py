@@ -14,9 +14,11 @@ import pandas as pd
 import data as D
 import features as FT
 import backtest as BT
-from strategies import STRATEGIES, grid
+from strategies import STRATEGIES, grid, TURN, TURN_NAMES
 
-IS_START, IS_END, OOS_START = "2011-01-01", "2019-12-31", "2020-01-01"
+IS_START = os.environ.get("TS_IS_START", "2011-01-01")
+IS_END = os.environ.get("TS_IS_END", "2019-12-31")
+OOS_START = os.environ.get("TS_OOS_START", "2020-01-01")
 PORT_DEFAULT = dict(rank="score", risk=0.01, max_pos=20)
 MIN_N = {"US": 150, "HK": 60}
 
@@ -61,7 +63,11 @@ def search(F, key, market, n_sample=32, seed=7, log=None):
     random.Random(seed).shuffle(combos)
     tried = {}
 
+    def norm(p):
+        return dict(p, xf=1.0) if p.get("xt", "none") == "none" else p   # 唔用拐點時「賣幾多」冇意義
+
     def ev(p):
+        p = norm(p)
         k = json.dumps(p, sort_keys=True)
         if k not in tried:
             s, _, _ = evaluate(F, fn, p, cost, IS_START, IS_END, with_port=True)
@@ -72,18 +78,48 @@ def search(F, key, market, n_sample=32, seed=7, log=None):
 
     for p in combos[:n_sample]:
         ev(p)
-    best = max(tried.values(), key=lambda x: x[2])[0]
+    best = norm(max(tried.values(), key=lambda x: x[2])[0])
     for _ in range(2):  # coordinate descent
         improved = False
         for k in g:
             for v in g[k]:
                 q = dict(best, **{k: v})
                 if ev(q) > ev(best) + 1e-9:
-                    best, improved = q, True
+                    best, improved = norm(q), True
         if not improved:
             break
     ranked = sorted(tried.values(), key=lambda x: -x[2])
     return best, ranked
+
+
+def exit_compare(F, key, best, cost, pcfg, log=None):
+    """入場參數固定喺最佳組合，逐個試唔同出場方法（拐點全走／賣一半），比較樣本內、樣本外同組合表現。"""
+    fn = STRATEGIES[key]["fn"]
+    rows = []
+    for xt in TURN:
+        for xf in (1.0, 0.5):
+            if xt == "none" and xf != 1.0:
+                continue
+            q = dict(best, xt=xt, xf=xf)
+            st = fn(F, q)
+            tr = BT.run(F, st, cost, start=IS_START)
+            if tr is None or len(tr) == 0:
+                continue
+            is_tr = tr[tr.entry_date <= IS_END]
+            oos_tr = tr[tr.entry_date >= OOS_START]
+            _, p_all = BT.portfolio(tr, F["C"], **pcfg)
+            _, p_oos = BT.portfolio(oos_tr, F["C"], start=OOS_START, **pcfg) if len(oos_tr) else (None, {})
+            keep = lambda d: {k: d.get(k) for k in ("n", "win", "exp", "pf", "avg_win", "avg_loss", "hold")}
+            why = tr["why"].map(BT.WHY).value_counts(normalize=True).round(3).to_dict()
+            rows.append(dict(xt=xt, xf=xf, name=TURN_NAMES[xt] + ("" if xt == "none" else ("（全走）" if xf == 1.0 else "（賣一半）")),
+                             chosen=(xt == best.get("xt", "none") and (xt == "none" or xf == best.get("xf", 1.0))),
+                             is_stats=keep(BT.stats(is_tr)), oos_stats=keep(BT.stats(oos_tr)),
+                             port_all=p_all, port_oos=p_oos, quality=BT.exit_quality(tr, F), why=why))
+            if log:
+                r = rows[-1]
+                log(f"   exit {key} {r['name']}: OOS pf={r['oos_stats'].get('pf') or 0:.2f} exp={r['oos_stats'].get('exp') or 0:.4f} "
+                    f"CAGR={(p_oos or {}).get('cagr', 0):.3f} MDD={(p_oos or {}).get('mdd', 0):.3f} q={r['quality']}")
+    return rows
 
 
 def yearly(tr):
@@ -144,7 +180,8 @@ def main(market, only=None):
         e_all, p_all = BT.portfolio(tr_all, F["C"], **pcfg)
         e_oos, p_oos = BT.portfolio(tr_oos, F["C"], start=OOS_START, **pcfg)
         all_trades[key] = tr_all
-        out["strategies"][key] = dict(
+        exits = exit_compare(F, key, best, cost, pcfg, log=log)
+        out["strategies"][key] = dict(exit_cmp=exits, quality=BT.exit_quality(tr_all, F),
             name=spec["name"], trader=spec["trader"], params=best, port_cfg=pcfg, is_stats=s_is, oos_stats=s_oos, all_stats=s_all,
             port_all=p_all, port_oos=p_oos, yearly=yearly(tr_all), equity=downsample(e_all),
             top=[dict(params=p, is_stats=s) for p, s, _ in ranked[:8]], tried=len(ranked),

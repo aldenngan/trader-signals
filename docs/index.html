@@ -32,7 +32,7 @@ canvas{max-height:380px}
 <header>
   <h1>大師交易信號平台</h1>
   <div class="seg" id="mkt"><button data-m="US" class="on">美股</button><button data-m="HK">港股</button></div>
-  <nav><a href="#signals">今日信號</a><a href="#perf">策略成績</a><a href="#rules">策略規則</a><a href="#glossary">名詞解釋</a></nav>
+  <nav><a href="#signals">今日信號</a><a href="#perf">策略成績</a><a href="#exits">出場比較</a><a href="#rules">策略規則</a><a href="#glossary">名詞解釋</a></nav>
   <span class="meta" id="asof"></span>
 </header>
 <main>
@@ -55,6 +55,15 @@ canvas{max-height:380px}
   <div class="card"><div class="flt"><b>逐年表現：</b><select id="ys"></select></div><div class="tw" id="yearly"></div>
     <details><summary>參數搜尋：樣本內頭 8 名參數組合</summary><div class="tw" id="topp"></div></details></div>
 </section>
+<section id="exits">
+  <h2>📍 出場方法比較（拐點出場）</h2>
+  <div class="note">入場條件固定喺每套策略嘅最佳參數，只換出場方法，睇吓邊種賣得最近頂、又唔會蝕走大升浪。
+    <b>拐點出場</b> = 股價升到過熱之後，一出現短線轉弱就賣；未過熱就照舊跟原本止蝕／追蹤線，唔會喺升勢中途被洗走。
+    <br>例子：$100 買入，升到 $140（離 50 日線 +30%，RSI 80），之後某日收市跌穿 5 日線 → 下一日開市賣（全走或者先賣一半，其餘止蝕升到 $100 成本）。
+    <br><b>離頂距離</b> = 賣出價比賣出前後 20 日最高價低幾多（愈細愈近頂）；<b>頂部 8% 內</b> = 有幾多單賣喺最高價 8% 以內；<b>賣後 20 日</b> = 賣完之後股價再行幾多（負數 = 賣得啱，正數 = 賣早咗）。</div>
+  <div class="card"><div class="flt"><b>策略：</b><select id="xs"></select><span class="meta">✅ = 優化器（只用樣本內數據）最後揀咗嘅出場方法；數字為樣本外（2020 至今）</span></div>
+    <div class="tw" id="xtab"></div></div>
+</section>
 <section id="rules" class="rules">
   <h2>📘 策略規則</h2>
   <div class="card"><b>Minervini VCP 突破</b>
@@ -73,6 +82,12 @@ canvas{max-height:380px}
   <div class="card"><b>J Law 多重優勢</b>
     <p>唔靠單一指標，要幾個獨立優勢同時指向買入先入市。11 個優勢：趨勢排列（EMA20&gt;50&gt;200）、第二階段趨勢模板、相對強度前 15%、接近 52 周高位、最近 10 日波幅收窄、成交先萎縮、今日放量、RSI 動力向上、3 個月升 25% 以上、收市喺當日高位附近、大市喺 50 日線之上。<br>觸發：突破 10／20 日高位（或回調收復 21 EMA），而且同時符合嘅優勢數目達到門檻（6–9 個，由 backtest 揀）。<br>止蝕：10 日低位，最多 6–8%。離場：收市跌穿 21 EMA／50 日線。</p>
     <p class="meta">例子：一隻股突破 20 日高位，同時趨勢排列、RS 92、接近新高、之前收窄縮量、今日放量、RSI 向上、大市順風，即係 8 個優勢 → 符合 8 個門檻就買。</p></div>
+  <div class="card"><b>📍 拐點出場（每套策略都可以加）</b>
+    <ul><li><b>離 50 日線 +25% / +40% 後跌穿前日低</b>：過去 15 日曾經離 50 日線超過 25%（或 40%），之後收市跌穿前一日低位。</li>
+    <li><b>RSI&gt;75 後跌穿 5 日線</b>：過去 10 日 RSI(14) 去過 75 以上，之後收市跌穿 5 日線。</li>
+    <li><b>賺 30% 後高潮日</b>：賺咗 30% 以上，再出現由入場以來最大嘅單日升幅（Minervini 講嘅 climax run）→ 翌日開市賣。</li>
+    <li>每種都可以「全走」或者「先賣一半」：賣一半之後，剩低一半嘅止蝕升到成本，繼續跟原本追蹤線。</li></ul>
+    <p class="meta">背景：趨勢護盾 V15.1 用「跌穿 16 週底」出場，回測只有 15% 交易賣喺頂部 8% 以內；佢入場位離止蝕平均 14%，所以收唔到貼身止蝕。呢度嘅大師策略入場位貼（止蝕 5–8%），先可以配合拐點出場。</p></div>
   <div class="card"><b>J Law M.E.T.A.</b>
     <p>趨勢：EMA20 &gt; EMA50 &gt; EMA200；動力：RSI(14) &gt; 50 並向上。<br>突破：收市高過前 10 日高位，成交大過 20 日平均 1.2 倍。回調：低位掂到 EMA20／EMA50 後收返上去。<br>止蝕 1.5–2 × ATR(14)，止賺 3–4.5 × ATR，或者用均線跟蹤離場。</p></div>
   <div class="note">方法說明：2011–2019 年做「樣本內」搵最好參數；2020 年至今做「樣本外」驗證，呢段數據完全冇用嚟揀參數。每筆交易已扣成本（美股來回 0.15%、港股 0.35%，包括印花稅）。股票範圍係現時上市、50 日平均成交額達標（美股 ≥ US$500 萬、港股 ≥ HK$1,000 萬）、股價 ≥ $1 嘅股票。已退市股票冇計入（存活者偏差），所以 backtest 成績會偏樂觀。只供研究參考，唔構成投資建議。</div>
@@ -88,6 +103,8 @@ canvas{max-height:380px}
   <p><b>樣本外（OOS）</b>：調參數時冇用過嘅數據。好似模擬試卷做得好，仲要正式考試（未見過嘅題目）都合格先算數。</p>
   <p><b>CAGR／最大回撤</b>：組合每年複合回報；資金由高位最多跌咗幾多。</p>
   <p><b>RS（相對強度）</b>：過去 3–12 個月表現喺全市場嘅百分位排名，99 = 最強 1%。</p>
+  <p><b>拐點出場</b>：升到過熱之後，一轉弱就賣。例：升到離 50 日線 +30% 之後，收市跌穿前日低 → 翌日賣。</p>
+  <p><b>先賣一半</b>：出拐點訊號先賣 50%，其餘止蝕升到成本。例：$100 買、$140 賣一半，其餘最差都係 $100 走，呢單一定唔會蝕。</p>
   <p><b>ADR</b>：過去 20 日平均每日（最高÷最低−1），即係每日大概上落幾多 %。</p>
   </div>
 </section>
@@ -99,6 +116,7 @@ const num=(x,d=2)=>x==null?'–':Number(x).toFixed(d);
 const cls=x=>x==null?'':(x>0?'up':(x<0?'dn':''));
 const big=x=>x==null?'–':(x>=1e9?(x/1e9).toFixed(1)+'B':(x/1e6).toFixed(0)+'M');
 function tvLink(t){const s=t.endsWith('.HK')?'HKEX:'+parseInt(t):t.replace('-','.');return `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s)}`}
+function exitName(x){const c=(x.exit_cmp||[]).find(e=>e.chosen);return x.k==='_ens'?'–':(c?c.name:'原本規則')}
 const SN=k=>(S.res[S.m]?.strategies?.[k]?.name)||k;
 function passed(k){const e=S.res[S.m]?.ensemble;return e?e.members.includes(k):false}
 async function load(m){
@@ -134,7 +152,8 @@ function render(){
     {h:'ADR',v:x=>x.adr,f:x=>num(x.adr,1)+'%'},{h:'50日成交額',v:x=>x.dv50,f:x=>big(x.dv50)},
     {h:'優勢數目',v:x=>(x.edges||[]).length,f:x=>`<span title="${(x.edges||[]).join('、')}">${(x.edges||[]).length}/11</span>`}],buy);
   table('sell',[stCol,tkCol,{h:'收市',v:x=>x.close,f:x=>num(x.close)},{h:'買入日',v:x=>x.entry_date},{h:'持有日數',v:x=>x.hold},
-    {h:'回報',v:x=>x.ret,f:x=>pct(x.ret),c:x=>cls(x.ret)},{h:'原因',l:1,v:x=>x.reason}],sell);
+    {h:'回報',v:x=>x.ret,f:x=>pct(x.ret),c:x=>cls(x.ret)},
+    {h:'賣幾多',v:x=>x.frac??1,f:x=>(x.frac??1)>=0.999?'全走':`賣 ${Math.round(x.frac*100)}%`},{h:'原因',l:1,v:x=>x.reason}],sell);
   table('watch',[tkCol,{h:'收市',v:x=>x.close,f:x=>num(x.close)},{h:'突破位',v:x=>x.pivot,f:x=>num(x.pivot)},{h:'距離',v:x=>x.dist,f:x=>pct(x.dist)},
     {h:'10日波幅',v:x=>x.tight,f:x=>pct(x.tight)},{h:'RS',v:x=>x.rs,f:x=>num(x.rs,0)},{h:'50日成交額',v:x=>x.dv50,f:x=>big(x.dv50)}],g?.watch||[]);
   table('open',[stCol,tkCol,{h:'買入日',v:x=>x.entry_date},{h:'買入價',v:x=>x.entry,f:x=>num(x.entry)},{h:'收市',v:x=>x.close,f:x=>num(x.close)},
@@ -150,6 +169,7 @@ function renderPerf(){
     {h:'樣本內 交易數',v:x=>x.is_stats.n??'–'},{h:'勝率',v:x=>x.is_stats.win,f:x=>pct(x.is_stats.win)},{h:'期望值',v:x=>x.is_stats.exp,f:x=>pct(x.is_stats.exp,2),c:x=>cls(x.is_stats.exp)},{h:'PF',v:x=>x.is_stats.pf,f:x=>num(x.is_stats.pf)},
     {h:'樣本外 交易數',v:x=>x.oos_stats.n??'–'},{h:'勝率',v:x=>x.oos_stats.win,f:x=>pct(x.oos_stats.win)},{h:'平均賺',v:x=>x.oos_stats.avg_win,f:x=>pct(x.oos_stats.avg_win)},{h:'平均蝕',v:x=>x.oos_stats.avg_loss,f:x=>pct(x.oos_stats.avg_loss)},
     {h:'期望值',v:x=>x.oos_stats.exp,f:x=>pct(x.oos_stats.exp,2),c:x=>cls(x.oos_stats.exp)},{h:'PF',v:x=>x.oos_stats.pf,f:x=>num(x.oos_stats.pf)},{h:'平均持有',v:x=>x.oos_stats.hold,f:x=>num(x.oos_stats.hold,0)+'日'},
+    {h:'出場',l:1,v:x=>exitName(x),f:x=>`<span class="tag">${exitName(x)}</span>`},{h:'頂部8%內',v:x=>x.quality?.near,f:x=>pct(x.quality?.near,0)},
     {h:'組合CAGR(樣本外)',v:x=>x.port_oos?.cagr,f:x=>pct(x.port_oos?.cagr),c:x=>cls(x.port_oos?.cagr)},{h:'最大回撤',v:x=>x.port_oos?.mdd,f:x=>pct(x.port_oos?.mdd),c:()=>'dn'},{h:'Sharpe',v:x=>x.port_oos?.sharpe,f:x=>num(x.port_oos?.sharpe)}];
   if(r.ensemble)rows.push({k:'_ens',name:'⭐ 綜合（通過驗證策略合併）',is_stats:{},oos_stats:r.ensemble.stats,port_oos:r.ensemble.port_oos});
   table('perft',cs,rows);
@@ -163,7 +183,21 @@ function renderPerf(){
     scales:{x:{type:'category',ticks:{color:'#8b98a5',maxTicksLimit:10},grid:{color:'#1e2630'}},
     y:{type:'logarithmic',ticks:{color:'#8b98a5'},grid:{color:'#1e2630'}}},plugins:{legend:{labels:{color:'#e6edf3',boxWidth:12}}}}});
   const ys=document.getElementById('ys');const cur=ys.value;ys.innerHTML=Object.entries(r.strategies).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
-  if(cur&&r.strategies[cur])ys.value=cur;renderYear();
+  if(cur&&r.strategies[cur])ys.value=cur;renderYear();renderExits();
+}
+function renderExits(){
+  const r=S.res[S.m];const xs=document.getElementById('xs');if(!r){document.getElementById('xtab').innerHTML='<div class="empty">Backtest 未完成</div>';return}
+  const cur=xs.value;xs.innerHTML=Object.entries(r.strategies).filter(([k,v])=>v.exit_cmp).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
+  if(cur&&r.strategies[cur])xs.value=cur;
+  const v=r.strategies[xs.value];if(!v||!v.exit_cmp){document.getElementById('xtab').innerHTML='<div class="empty">未有出場比較數據（下次 Backtest 後出現）</div>';return}
+  table('xtab',[{h:'出場方法',l:1,v:x=>x.name,f:x=>(x.chosen?'✅ ':'')+x.name},
+    {h:'交易數',v:x=>x.oos_stats.n},{h:'勝率',v:x=>x.oos_stats.win,f:x=>pct(x.oos_stats.win)},
+    {h:'平均賺',v:x=>x.oos_stats.avg_win,f:x=>pct(x.oos_stats.avg_win)},{h:'平均蝕',v:x=>x.oos_stats.avg_loss,f:x=>pct(x.oos_stats.avg_loss)},
+    {h:'期望值',v:x=>x.oos_stats.exp,f:x=>pct(x.oos_stats.exp,2),c:x=>cls(x.oos_stats.exp)},{h:'PF',v:x=>x.oos_stats.pf,f:x=>num(x.oos_stats.pf)},
+    {h:'組合CAGR',v:x=>x.port_oos?.cagr,f:x=>pct(x.port_oos?.cagr),c:x=>cls(x.port_oos?.cagr)},{h:'最大回撤',v:x=>x.port_oos?.mdd,f:x=>pct(x.port_oos?.mdd),c:()=>'dn'},
+    {h:'離頂距離',v:x=>x.quality?.topgap,f:x=>pct(x.quality?.topgap)},{h:'頂部8%內',v:x=>x.quality?.near,f:x=>pct(x.quality?.near,0)},
+    {h:'賣後20日',v:x=>x.quality?.post20,f:x=>pct(x.quality?.post20),c:x=>cls(-(x.quality?.post20??0))},
+    {h:'拐點觸發',v:x=>x.quality?.turn_share,f:x=>pct(x.quality?.turn_share,0)}],v.exit_cmp);
 }
 function renderYear(){
   const r=S.res[S.m];const k=document.getElementById('ys').value;const v=r.strategies[k];if(!v)return;
@@ -175,7 +209,7 @@ function renderYear(){
     {h:'期望值',v:x=>x.is_stats.exp,f:x=>pct(x.is_stats.exp,2)},{h:'PF',v:x=>x.is_stats.pf,f:x=>num(x.is_stats.pf)},{h:'t值',v:x=>x.is_stats.t,f:x=>num(x.is_stats.t,1)}],v.top||[]);
 }
 document.querySelectorAll('#mkt button').forEach(b=>b.onclick=async()=>{document.querySelectorAll('#mkt button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.m=b.dataset.m;await load(S.m);render()});
-['fs','fv'].forEach(id=>document.getElementById(id).onchange=render);document.getElementById('ys').onchange=renderYear;
+['fs','fv'].forEach(id=>document.getElementById(id).onchange=render);document.getElementById('ys').onchange=renderYear;document.getElementById('xs').onchange=renderExits;
 (async()=>{await load('US');render()})();
 </script>
 </body>

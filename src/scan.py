@@ -71,10 +71,21 @@ def main(market):
                                    edges=[k for k, e in edges.items() if bool(e.iat[-1, j])]))
         if len(tr):
             ex = tr[(tr.xt == last_t) & (~tr.open)]
+            frac = float(st["exit"].get("turn_frac", 1.0))
             for row in ex.itertuples():
+                why = BT.WHY.get(int(row.why), "離場")
+                if int(row.why) == 6:
+                    why = "📍拐點：過熱後轉弱，明日開市全走"
                 out["sell"].append(dict(info(row.ticker), strategy=key, entry_date=row.entry_date.strftime("%Y-%m-%d"),
-                                        ret=float(row.ret), hold=int(row.hold),
-                                        reason="止蝕/止賺價觸及" if F["L"].iat[last_t, row.j] <= row.stop else "收市跌穿離場線／時間止蝕"))
+                                        ret=float(row.ret), hold=int(row.hold), frac=1.0, reason=why))
+            # 拐點「賣一半」：今日收市出訊號，明日開市賣一半，其餘繼續持有（止蝕升到成本）
+            if frac < 0.999:
+                half = tr[tr.open & (tr.turn_t == last_t)]
+                for row in half.itertuples():
+                    ep = float(F["O"].iat[row.et, row.j])
+                    out["sell"].append(dict(info(row.ticker), strategy=key, entry_date=row.entry_date.strftime("%Y-%m-%d"),
+                                            ret=float(C.iat[-1, row.j] / ep - 1), hold=int(row.hold), frac=frac,
+                                            reason=f"📍拐點：明日開市先賣 {int(round(frac * 100))}%，其餘止蝕升到成本"))
             op = tr[tr.open]
             for row in op.itertuples():
                 ep = float(F["O"].iat[row.et, row.j])
