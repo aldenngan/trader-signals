@@ -6,7 +6,9 @@ on:
         description: "US, HK or both"
         default: "both"
   schedule:
-    - cron: "0 1 * * 1-6"   # 09:00 HKT Mon–Sat: US previous close + HK previous close
+    # GitHub 喺整點經常延遲／漏跑定時任務，所以避開整點，再加一個後備（重跑結果一樣，冇副作用）
+    - cron: "47 0 * * 1-6"  # 08:47 HKT Mon–Sat: US previous close + HK previous close
+    - cron: "17 3 * * 1-6"  # 11:17 HKT 後備：萬一第一次冇觸發都會更新
 permissions:
   contents: write
 concurrency:
