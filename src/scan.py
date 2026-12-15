@@ -21,6 +21,18 @@ def liquid_list(market):
     return None
 
 
+def drop_unfinished_bar(panels, market):
+    """如果掃描喺開市時段跑（例如定時任務延遲），最後一條 K 線係未收市嘅即日數據 → 唔用佢，只用上一個收市日。"""
+    from zoneinfo import ZoneInfo
+    tz, close_hm = ("America/New_York", (16, 15)) if market == "US" else ("Asia/Hong_Kong", (16, 20))
+    now = pd.Timestamp.now(tz=ZoneInfo(tz))
+    last = panels["Close"].index[-1]
+    if last.date() == now.date() and (now.hour, now.minute) < close_hm:
+        print(f"{market}: drop unfinished bar {last.date()} (now {now:%H:%M} local)")
+        return {k: v.iloc[:-1] for k, v in panels.items()}
+    return panels
+
+
 def main(market):
     t0 = time.time()
     uni = pd.read_csv("data/universe_raw.csv")
@@ -28,6 +40,7 @@ def main(market):
     names = dict(zip(uni.yf, uni.name))
     tick = liquid_list(market) or uni.yf.tolist()
     panels = D.download_market(market, tick, period="2y")
+    panels = drop_unfinished_bar(panels, market)
     F = FT.build(panels, market)
     C = F["C"]
     last = C.index[-1]
